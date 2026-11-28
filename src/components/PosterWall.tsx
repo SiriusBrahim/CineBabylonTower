@@ -3,54 +3,61 @@ import type { CSSProperties } from "react";
 
 const TOTAL_POSTERS = 100;
 const HELIX_TURNS = 5;
-const VIEW = { cx: 500, baseY: 824, rise: 670, radiusBottom: 390, radiusTop: 82, depth: 34 };
 
-type Point = { x: number; y: number; depth: number; angle: number; radius: number };
+type Point = { x: number; y: number; depth: number; theta: number; radius: number; scaleX: number; skew: number };
 
-function helixPoint(progress: number): Point {
-  const u = Math.max(0, Math.min(1, progress));
-  const theta = u * HELIX_TURNS * Math.PI * 2;
-  const radius = VIEW.radiusBottom + (VIEW.radiusTop - VIEW.radiusBottom) * u;
-  const x = VIEW.cx + Math.sin(theta) * radius;
-  const y = VIEW.baseY - u * VIEW.rise - Math.cos(theta) * VIEW.depth;
-  const dx = Math.cos(theta) * radius * HELIX_TURNS * Math.PI * 2 + Math.sin(theta) * (VIEW.radiusTop - VIEW.radiusBottom);
-  const dy = -VIEW.rise + Math.sin(theta) * VIEW.depth * HELIX_TURNS * Math.PI * 2;
-  const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-  return { x, y, depth: (Math.cos(theta) + 1) / 2, angle, radius };
+function helixPoint(index: number): Point {
+  const t = index / (TOTAL_POSTERS - 1);
+  const theta = t * HELIX_TURNS * 2 * Math.PI;
+  const radius = 360 * (1 - t * 0.72);
+  const depth = Math.cos(theta);
+  const x = 500 + Math.sin(theta) * radius;
+  const y = 780 - t * 650;
+  const t0 = Math.max(0, t - 0.001);
+  const t1 = Math.min(1, t + 0.001);
+  const x0 = 500 + Math.sin(t0 * HELIX_TURNS * 2 * Math.PI) * (360 * (1 - t0 * 0.72));
+  const x1 = 500 + Math.sin(t1 * HELIX_TURNS * 2 * Math.PI) * (360 * (1 - t1 * 0.72));
+  const y0 = 780 - t0 * 650;
+  const y1 = 780 - t1 * 650;
+  const slope = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+  const skew = Math.max(-6, Math.min(6, slope * 0.12));
+  return { x, y, depth, theta, radius, scaleX: Math.max(0.25, depth), skew };
 }
 
-function routePath(front: boolean, limit = 1): string {
-  const points: string[] = [];
-  const samples = 900;
+function frontRoute(limit = 1): string {
+  const parts: string[] = [];
+  const samples = 1600;
   let drawing = false;
   for (let i = 0; i <= Math.floor(samples * limit); i += 1) {
-    const p = helixPoint(i / samples);
-    const visible = front ? p.depth >= 0.5 : p.depth < 0.5;
-    if (visible) {
-      points.push(`${drawing ? "L" : "M"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`);
+    const t = i / samples;
+    const theta = t * HELIX_TURNS * 2 * Math.PI;
+    const depth = Math.cos(theta);
+    if (depth >= -0.05) {
+      const radius = 360 * (1 - t * 0.72);
+      const x = 500 + Math.sin(theta) * radius;
+      const y = 780 - t * 650;
+      parts.push(`${drawing ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`);
       drawing = true;
     } else {
       drawing = false;
     }
   }
-  return points.join(" ");
+  return parts.join(" ");
 }
 
 function TowerPoster({ index, watched, latest }: { index: number; watched: boolean; latest: boolean }) {
-  const p = helixPoint(index / (TOTAL_POSTERS - 1));
-  const perspective = 0.62 + p.depth * 0.38;
-  const width = 39 * perspective;
-  const height = 43 * (0.78 + p.depth * 0.22);
+  const p = helixPoint(index);
+  const width = 43 * p.scaleX;
+  const height = 49;
   const hue = (index * 19 + 28) % 360;
-  const brightness = 0.48 + p.depth * 0.52;
-  const opacity = 0.48 + p.depth * 0.52;
-  const transform = `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${(p.angle * 0.22).toFixed(2)})`;
+  const edgeShade = 0.58 + Math.max(0, p.depth) * 0.42;
+  const transform = `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) skewY(${p.skew.toFixed(2)}) scale(${p.scaleX.toFixed(3)} 1)`;
 
   return (
     <g
       className={`helix-poster ${watched ? "is-watched" : "is-empty"} ${latest ? "is-latest" : ""}`}
       transform={transform}
-      style={{ opacity, filter: `brightness(${brightness})` }}
+      style={{ opacity: 0.72 + Math.max(0, p.depth) * 0.28, filter: `brightness(${edgeShade})` }}
     >
       {watched && <rect x={-width / 2 - 8} y={-height / 2 - 7} width={width + 16} height={height + 14} rx="5" className="poster-halo" />}
       <rect x={-width / 2 - 3} y={-height / 2 - 4} width={width + 6} height={height + 8} rx="3" className="poster-stone-frame" />
@@ -95,19 +102,17 @@ function StoneSupports() {
 
 function TowerArtwork({ watchedCount }: { watchedCount: number }) {
   const posters = useMemo(() => Array.from({ length: TOTAL_POSTERS }, (_, i) => i), []);
-  const rearRoute = useMemo(() => routePath(false), []);
-  const frontRoute = useMemo(() => routePath(true), []);
+  const route = useMemo(() => frontRoute(), []);
   const progress = watchedCount > 1 ? (watchedCount - 1) / (TOTAL_POSTERS - 1) : 0;
-  const backProgressRoute = useMemo(() => routePath(false, progress), [progress]);
-  const frontProgressRoute = useMemo(() => routePath(true, progress), [progress]);
+  const progressRoute = useMemo(() => frontRoute(progress), [progress]);
 
   return (
     <svg className="babylon-svg" viewBox="0 0 1000 900" role="img" aria-label={`Beş turlu sarmal Babil Sinema Kulesi. ${watchedCount} / 100 poster yuvası dolu.`}>
       <defs>
-        <linearGradient id="stone-body" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8b7358" />
-          <stop offset=".38" stopColor="#554638" />
-          <stop offset="1" stopColor="#17181d" />
+        <linearGradient id="stone-body" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#1e1b18" />
+          <stop offset=".5" stopColor="#3a3127" />
+          <stop offset="1" stopColor="#1e1b18" />
         </linearGradient>
         <linearGradient id="ramp-stone" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#a58a68" />
@@ -126,7 +131,6 @@ function TowerArtwork({ watchedCount }: { watchedCount: number }) {
         ))}
         <filter id="warm-halo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8" /></filter>
         <filter id="gold-halo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        <clipPath id="tower-mask"><path d="M105 820 Q145 650 245 470 Q330 300 410 170 Q500 75 590 170 Q670 300 755 470 Q855 650 895 820Z" /></clipPath>
       </defs>
 
       <g className="sky-stars">
@@ -148,40 +152,32 @@ function TowerArtwork({ watchedCount }: { watchedCount: number }) {
       <g className="tower-mass">
         <path d="M105 820 Q145 650 245 470 Q330 300 410 170 Q500 75 590 170 Q670 300 755 470 Q855 650 895 820Z" className="tower-silhouette" />
         <path d="M160 810 Q205 650 285 500 Q365 330 435 190 Q500 120 565 190 Q635 330 715 500 Q795 650 840 810Z" className="tower-inner-shadow" />
-        <path d="M500 110 V815" className="tower-axis" />
         <StoneSupports />
       </g>
 
-      <g className="helix-route helix-route-back">
-        <path d={rearRoute} className="ramp-shadow" />
-        <path d={rearRoute} className="ramp-band" />
-        <path d={rearRoute} className="ramp-edge" />
-      </g>
-      <g className="helix-progress helix-progress-back"><path d={backProgressRoute} className="ramp-progress" /></g>
-      <g className="poster-layer poster-layer-back">
-        {posters.map((index) => {
-          const p = helixPoint(index / (TOTAL_POSTERS - 1));
-          return p.depth < .5 ? <TowerPoster key={index} index={index} watched={index < watchedCount} latest={index === watchedCount - 1} /> : null;
-        })}
-      </g>
       <g className="helix-route helix-route-front">
-        <path d={frontRoute} className="ramp-shadow" />
-        <path d={frontRoute} className="ramp-band" />
-        <path d={frontRoute} className="ramp-edge" />
+        <path d={route} className="ramp-shadow" />
+        <path d={route} className="ramp-band" />
+        <path d={route} className="ramp-edge ramp-edge-lower" />
+        <path d={route} className="ramp-edge ramp-edge-upper" />
       </g>
-      <g className="helix-progress helix-progress-front"><path d={frontProgressRoute} className="ramp-progress" /></g>
+      <g className="helix-progress"><path d={progressRoute} className="ramp-progress" /></g>
+
       <g className="poster-layer poster-layer-front">
         {posters.map((index) => {
-          const p = helixPoint(index / (TOTAL_POSTERS - 1));
-          return p.depth >= .5 ? <TowerPoster key={index} index={index} watched={index < watchedCount} latest={index === watchedCount - 1} /> : null;
+          const p = helixPoint(index);
+          return p.depth >= -0.05 ? <TowerPoster key={index} index={index} watched={index < watchedCount} latest={index === watchedCount - 1} /> : null;
         })}
       </g>
 
       <g className="tower-crown">
-        <path d="M430 170 L450 112 L500 48 L550 112 L570 170 L535 160 L500 178 L465 160Z" />
-        <path d="M475 110 L500 24 L525 110" />
-        <circle cx="500" cy="34" r="7" />
-        <path d="M452 170 Q500 145 548 170" className="crown-ring" />
+        <ellipse cx="500" cy="145" rx="92" ry="23" className="crown-base-shadow" />
+        <path d="M408 142 Q410 105 438 91 Q500 66 562 91 Q590 105 592 142 Q500 169 408 142Z" className="crown-dome" />
+        <ellipse cx="500" cy="91" rx="62" ry="17" className="crown-upper-ring" />
+        <ellipse cx="500" cy="142" rx="92" ry="23" className="crown-ring" />
+        <path d="M432 112 Q500 132 568 112 M420 128 Q500 151 580 128" className="crown-terrace-lines" />
+        <path d="M445 91 V70 M475 82 V62 M525 82 V62 M555 91 V70" className="crown-columns" />
+        <circle cx="500" cy="67" r="6" />
       </g>
       <path d="M100 820 Q500 860 900 820" className="tower-outline" />
     </svg>
