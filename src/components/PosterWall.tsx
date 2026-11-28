@@ -54,7 +54,6 @@ function Niches({ watchedCount }: { watchedCount: number }) {
       const p = helixPoint(i);
       if (p.depth < -0.05) return null;
       const width = 38 * Math.max(.32, p.depth);
-      const height = 43;
       const watched = i < watchedCount;
       const hue = (i * 19 + 28) % 360;
       const y = p.y - 4;
