@@ -176,6 +176,39 @@ button { font: inherit; }
 .tower-crown .crown-terrace-lines, .tower-crown .crown-columns { fill: none; stroke: rgba(224,193,145,.68); stroke-width: 3; }
 .tower-crown .crown-columns { stroke-width: 5; }
 .tower-crown circle { fill: #ffe2a0; filter: drop-shadow(0 0 9px #ffc76e); }
+
+/* Monumental terraced Babylonian masonry */
+.tower-silhouette, .tower-inner-shadow { fill: url(#basalt); }
+.masonry-course { fill:none; stroke:rgba(183,148,105,.16); stroke-width:3; }
+.masonry-course path:nth-child(2) { stroke:rgba(7,6,5,.45); stroke-width:5; }
+.terrace-segment { stroke-linecap:round; stroke-linejoin:round; }
+.terrace-wall { fill:url(#terrace-wall); stroke:#17120e; stroke-width:3; }
+.terrace-upper-edge { fill:none; stroke:rgba(14,11,8,.9); stroke-width:5; }
+.terrace-lower-edge { fill:none; stroke:#b18d60; stroke-width:4; filter:drop-shadow(0 3px 3px rgba(0,0,0,.85)); }
+.terrace-shadow-line { fill:none; stroke:rgba(0,0,0,.6); stroke-width:12; }
+.walkway-top { fill:none; stroke:url(#walkway); stroke-width:15; }
+.walkway-highlight { fill:none; stroke:rgba(237,207,158,.78); stroke-width:2.5; }
+.terrace-baluster { fill:none; stroke:#947653; stroke-width:5; filter:drop-shadow(0 2px 2px #080605); }
+.niche-stone { fill:#796047; stroke:#bd9a6b; stroke-width:2.4; }
+.niche-recess { fill:#080706; stroke:#2a2119; stroke-width:2; }
+.niche-art { stroke:#ffe1a1; stroke-width:1; filter:drop-shadow(0 0 5px rgba(255,176,75,.65)); }
+.niche-glow { fill:none; stroke:#ffc36d; stroke-width:5; opacity:.72; filter:url(#amber-glow); }
+.empty-niche-mark { fill:none; stroke:#302419; stroke-width:2; opacity:.8; }
+.niche-sill { fill:none; stroke:#c4a174; stroke-width:3; }
+.niche-number { fill:rgba(242,218,181,.72); font:7px Georgia,serif; }
+.watched-niche .niche-stone { fill:#c59a5f; stroke:#ffe0a0; }
+.terrace-progress { fill:none; stroke:#ffcf79; stroke-width:5; stroke-dasharray:8 20; filter:drop-shadow(0 0 8px rgba(255,186,82,.95)); animation:helix-light-travel 1.2s linear infinite; }
+.summit-temple ellipse { stroke:#d4b477; stroke-width:3; }
+.temple-shadow { fill:rgba(0,0,0,.55); stroke:none!important; }
+.temple-terrace { fill:#493725; stroke:#d1ad75; stroke-width:3; }
+.temple-drum { fill:#302319; stroke:#d4b477; stroke-width:3; }
+.temple-dome { fill:url(#gold); stroke:#f1d294; stroke-width:3; }
+.temple-dome-ring { fill:#7c5b31; stroke:#f2d69b; stroke-width:3; }
+.temple-bands { fill:none; stroke:#f2d69b; stroke-width:3; }
+.temple-columns { fill:none; stroke:#f5dca7; stroke-width:7; stroke-linecap:round; }
+.temple-finial { stroke:#ffe6a8; stroke-width:4; filter:drop-shadow(0 0 7px #ffca71); }
+.completion-beam path:first-child { stroke:#fff0b7; stroke-width:4; filter:drop-shadow(0 0 10px #ffd16f); }
+.completion-beam path:last-child { fill:rgba(255,220,145,.15); stroke:#ffe4a0; stroke-width:1.5; filter:drop-shadow(0 0 12px #ffc85d); }
 .tower-crown .crown-ring { fill: none; stroke: #e6c487; stroke-width: 5; filter: url(#gold-halo); }
 .tower-clouds { fill: rgba(172,186,204,.09); filter: blur(13px); }
 .sky-stars { opacity: var(--star-opacity, .3); transition: opacity 1.8s ease; }
