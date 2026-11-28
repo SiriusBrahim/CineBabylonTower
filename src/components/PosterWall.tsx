@@ -47,7 +47,7 @@ function frontRoute(limit = 1): string {
 
 function TowerPoster({ index, watched, latest }: { index: number; watched: boolean; latest: boolean }) {
   const p = helixPoint(index);
-  const width = 43 * p.scaleX;
+  const width = 43;
   const height = 49;
   const hue = (index * 19 + 28) % 360;
   const edgeShade = 0.58 + Math.max(0, p.depth) * 0.42;
