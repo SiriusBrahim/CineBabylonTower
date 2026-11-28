@@ -117,6 +117,7 @@ button { font: inherit; }
 }
 
 .tower-silhouette { fill: url(#stone-body); stroke: rgba(207,174,132,.28); stroke-width: 3; }
+.tower-inner-shadow { fill: rgba(7,6,5,.42); stroke: rgba(8,7,6,.5); stroke-width: 2; }
 .tower-inner-shadow { fill: rgba(7,9,14,.4); stroke: rgba(8,9,13,.42); stroke-width: 2; }
 .tower-axis { stroke: rgba(230,202,158,.13); stroke-width: 2; stroke-dasharray: 5 13; }
 .support-arch { fill: none; stroke: rgba(17,17,20,.78); stroke-width: 24; }
@@ -128,6 +129,8 @@ button { font: inherit; }
 .ramp-shadow { stroke: rgba(4,5,8,.86); stroke-width: 54; filter: blur(5px); }
 .ramp-band { stroke: url(#ramp-stone); stroke-width: 42; }
 .ramp-edge { stroke: rgba(207,174,132,.48); stroke-width: 2.2; }
+.ramp-edge-lower { stroke: rgba(218,174,111,.82); stroke-width: 2.2; filter: drop-shadow(0 1px 2px rgba(0,0,0,.9)); }
+.ramp-edge-upper { stroke: rgba(245,220,174,.55); stroke-width: 1.1; transform: translateY(-5px); }
 .helix-route-back { opacity: .72; filter: brightness(.58) saturate(.75); }
 .helix-route-front { opacity: 1; }
 .helix-route-front .ramp-band { stroke-width: 46; }
@@ -166,6 +169,12 @@ button { font: inherit; }
 .tower-ground-shadow { fill: rgba(0,0,0,.38); }
 .tower-outline { fill: none; stroke: rgba(224,194,153,.22); stroke-width: 2; }
 .tower-crown path { fill: #5b4939; stroke: #d4b27d; stroke-width: 2; }
+.tower-crown .crown-dome { fill: url(#stone-body); stroke: #d4b27d; stroke-width: 2.5; }
+.tower-crown .crown-upper-ring { fill: #30271f; stroke: #d7b47c; stroke-width: 3; }
+.tower-crown .crown-ring { fill: rgba(75,58,41,.95); stroke: #e6c487; stroke-width: 5; filter: url(#gold-halo); }
+.tower-crown .crown-base-shadow { fill: rgba(0,0,0,.42); stroke: rgba(204,169,118,.35); stroke-width: 2; }
+.tower-crown .crown-terrace-lines, .tower-crown .crown-columns { fill: none; stroke: rgba(224,193,145,.68); stroke-width: 3; }
+.tower-crown .crown-columns { stroke-width: 5; }
 .tower-crown circle { fill: #ffe2a0; filter: drop-shadow(0 0 9px #ffc76e); }
 .tower-crown .crown-ring { fill: none; stroke: #e6c487; stroke-width: 5; filter: url(#gold-halo); }
 .tower-clouds { fill: rgba(172,186,204,.09); filter: blur(13px); }
