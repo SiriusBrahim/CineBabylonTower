@@ -33,7 +33,7 @@ export default function PosterWall() {
 
     for (let i = 0; i < builtLimit; i++) {
       const t = i / (TOTAL_SLOTS - 1);
-      const { x, y, theta, depth } = getSpiralPosition(t);
+      const { x, y, depth } = getSpiralPosition(t);
 
       // Sadece kulenin ön yarısındakileri çiz
       if (depth >= -0.06) {
