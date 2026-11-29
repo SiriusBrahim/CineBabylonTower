@@ -68,7 +68,7 @@ export default function PosterWall() {
     const segments: { d: string; key: number }[] = [];
     const totalSteps = 240;
 
-    // Kule gövdesini sadece inşa edilen \`maxBuiltT\` yüksekliğine kadar adım adım ör
+    // Kule gövdesini sadece inşa edilen `maxBuiltT` yüksekliğine kadar adım adım ör
     const activeSteps = Math.max(8, Math.floor(totalSteps * maxBuiltT));
 
     for (let s = 0; s < activeSteps; s++) {
@@ -81,7 +81,7 @@ export default function PosterWall() {
 
       segments.push({
         key: s,
-        d: \`M \${(500 - r1).toFixed(1)} \${y1.toFixed(1)} L \${(500 - r2).toFixed(1)} \${y2.toFixed(1)} L \${(500 + r2).toFixed(1)} \${y2.toFixed(1)} L \${(500 + r1).toFixed(1)} \${y1.toFixed(1)} Z\`,
+        d: `M ${(500 - r1).toFixed(1)} ${y1.toFixed(1)} L ${(500 - r2).toFixed(1)} ${y2.toFixed(1)} L ${(500 + r2).toFixed(1)} ${y2.toFixed(1)} L ${(500 + r1).toFixed(1)} ${y1.toFixed(1)} Z`,
       });
     }
 
@@ -104,15 +104,15 @@ export default function PosterWall() {
         const { x, y } = getSpiralPosition(t);
         const thickness = 13 * (1 - t * 0.38);
 
-        topPts.push(\`\${x.toFixed(1)},\${(y + 1).toFixed(1)}\`);
-        botPts.unshift(\`\${x.toFixed(1)},\${(y + 1 + thickness).toFixed(1)}\`);
+        topPts.push(`${x.toFixed(1)},${(y + 1).toFixed(1)}`);
+        botPts.unshift(`${x.toFixed(1)},${(y + 1 + thickness).toFixed(1)}`);
       }
 
       if (hasAnyPoint && topPts.length > 2) {
         ribbons.push({
           key: turn,
           isScaffold: turn * 20 >= watchedCount,
-          d: \`M \${topPts.join(" L ")} L \${botPts.join(" L ")} Z\`,
+          d: `M ${topPts.join(" L ")} L ${botPts.join(" L ")} Z`,
         });
       }
     }
@@ -170,12 +170,12 @@ export default function PosterWall() {
             {String(watchedCount).padStart(3, "0")} <i>/ 100</i>
           </strong>
           <div className="progress-track">
-            <span style={{ width: \`\${progress * 100}%\` }} />
+            <span style={{ width: `${progress * 100}%` }} />
           </div>
           <small>
             {watchedCount === 0
               ? "TEMEL ATILDI · İLK İÇERİĞİNİ İZLE"
-              : \`\${completedFloors} / 10 KAT TAMAMLANDI\`}
+              : `${completedFloors} / 10 KAT TAMAMLANDI`}
           </small>
         </div>
 
@@ -184,7 +184,7 @@ export default function PosterWall() {
             className="babylon-svg"
             viewBox="0 0 1000 880"
             role="img"
-            aria-label={\`Yükselen Babil Sinema Kulesi. \${watchedCount} / 100 katman inşa edildi.\`}
+            aria-label={`Yükselen Babil Sinema Kulesi. ${watchedCount} / 100 katman inşa edildi.`}
           >
             <defs>
               <clipPath id="tower-cone-clip">
@@ -250,17 +250,17 @@ export default function PosterWall() {
                 const h = slot.height;
                 const archR = w / 2;
                 const bodyH = h - archR;
-                const archPath = \`M \${-w / 2} 0 L \${-w / 2} \${-bodyH} A \${archR} \${archR} 0 0 1 \${w / 2} \${-bodyH} L \${w / 2} 0 Z\`;
+                const archPath = `M ${-w / 2} 0 L ${-w / 2} ${-bodyH} A ${archR} ${archR} 0 0 1 ${w / 2} ${-bodyH} L ${w / 2} 0 Z`;
 
                 return (
                   <g
                     key={slot.index}
-                    transform={\`translate(\${slot.x.toFixed(1)}, \${slot.y.toFixed(1)}) skewY(\${slot.skewY.toFixed(2)}) scale(\${slot.scaleX.toFixed(3)}, 1)\`}
+                    transform={`translate(${slot.x.toFixed(1)}, ${slot.y.toFixed(1)}) skewY(${slot.skewY.toFixed(2)}) scale(${slot.scaleX.toFixed(3)}, 1)`}
                     opacity={0.45 + slot.depth * 0.55}
                   >
                     <path
                       d={archPath}
-                      fill={isWatched ? \`hsl(\${slot.hue}, 58%, 42%)\` : "rgba(18, 15, 13, 0.65)"}
+                      fill={isWatched ? `hsl(${slot.hue}, 58%, 42%)` : "rgba(18, 15, 13, 0.65)"}
                       stroke={isWatched ? "#ffd88a" : "#8a6d4b"}
                       strokeWidth={isWatched ? 1.8 : 1.1}
                       strokeDasharray={isWatched ? undefined : "3 2"}
@@ -303,7 +303,7 @@ export default function PosterWall() {
 
               {/* İnşaat İskelesi / Aktif Zirve Işık Çizgisi (Kule yükseldikçe yukarı çıkar) */}
               {watchedCount < TOTAL_SLOTS && (
-                <g transform={\`translate(500, \${currentTopY.toFixed(1)})\`}>
+                <g transform={`translate(500, ${currentTopY.toFixed(1)})`}>
                   <line
                     x1="-350"
                     y1="0"
@@ -358,7 +358,7 @@ export default function PosterWall() {
         <span>
           {watchedCount === TOTAL_SLOTS
             ? "KULE TAMAMLANDI · ZİRVE TAPINAĞI AÇILDI"
-            : \`ZİRVEYE \${TOTAL_SLOTS - watchedCount} İÇERİK KALDI\`}
+            : `ZİRVEYE ${TOTAL_SLOTS - watchedCount} İÇERİK KALDI`}
         </span>
       </footer>
     </main>
