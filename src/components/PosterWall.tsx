@@ -1,172 +1,337 @@
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 
-const TOTAL_POSTERS = 100;
-const TURNS = 5;
-const CX = 500;
+const TOTAL_SLOTS = 100;
+const TURNS = 5; // Kule etrafında 5 tam sarmal turu
 
-type HelixPoint = { x: number; y: number; depth: number; theta: number; radius: number; t: number; };
-
-function helixPoint(index: number): HelixPoint {
-  const t = index / 99;
-  const theta = t * TURNS * Math.PI * 2;
-  const radius = 350 * (1 - t * 0.70);
-  const depth = Math.cos(theta);
-  return {
-    x: CX + Math.sin(theta) * radius,
-    y: 790 - t * 650 + depth * 18,
-    depth, theta, radius, t,
-  };
-}
-
-function visibleSegments(samples = 1800, limit = 1) {
-  const segments: HelixPoint[][] = [];
-  let current: HelixPoint[] = [];
-  for (let i = 0; i <= Math.floor(samples * limit); i++) {
-    const t = i / samples;
-    const theta = t * TURNS * Math.PI * 2;
-    const radius = 350 * (1 - t * .70);
-    const depth = Math.cos(theta);
-    if (depth >= -0.05) {
-      current.push({ x: CX + Math.sin(theta) * radius, y: 790 - t * 650 + depth * 18, depth, theta, radius, t });
-    } else if (current.length) {
-      if (current.length > 1) segments.push(current);
-      current = [];
-    }
-  }
-  if (current.length > 1) segments.push(current);
-  return segments;
-}
-
-function ribbonPath(points: HelixPoint[], halfHeight: number) {
-  const upper = points.map(p => `${p.x.toFixed(1)},${(p.y - halfHeight).toFixed(1)}`);
-  const lower = [...points].reverse().map(p => `${p.x.toFixed(1)},${(p.y + halfHeight).toFixed(1)}`);
-  return `M ${upper.join(" L ")} L ${lower.join(" L ")} Z`;
-}
-
-function rampLine(points: HelixPoint[], offset: number) {
-  return points.map((p, i) => `${i ? "L" : "M"} ${p.x.toFixed(1)} ${(p.y + offset).toFixed(1)}`).join(" ");
-}
-
-function Niches({ watchedCount }: { watchedCount: number }) {
-  return <g className="niche-layer">
-    {Array.from({ length: TOTAL_POSTERS }, (_, i) => {
-      const p = helixPoint(i);
-      if (p.depth < -0.05) return null;
-      const width = 38 * Math.max(.32, p.depth);
-      const watched = i < watchedCount;
-      const hue = (i * 19 + 28) % 360;
-      const y = p.y - 4;
-      return <g key={i} transform={`translate(${p.x.toFixed(1)} ${y.toFixed(1)}) scale(${Math.max(.32, p.depth).toFixed(3)} 1)`} className={watched ? "niche watched-niche" : "niche"}>
-        <path d={`M ${-width/2-5} 23 V -5 Q ${-width/2-5} -27 0 -29 Q ${width/2+5} -27 ${width/2+5} -5 V 23 Z`} className="niche-stone" />
-        <path d={`M ${-width/2} 19 V -5 Q ${-width/2} -21 0 -23 Q ${width/2} -21 ${width/2} -5 V 19 Z`} className="niche-recess" />
-        {watched ? <>
-          <path d={`M ${-width/2+2} 17 V -5 Q ${-width/2+2} -18 0 -20 Q ${width/2-2} -18 ${width/2-2} -5 V 17 Z`} fill={`url(#poster-${hue})`} className="niche-art" />
-          <path d={`M ${-width/2+3} 7 Q 0 -9 ${width/2-3} 5 V 17 H ${-width/2+3}Z`} fill="rgba(15,12,9,.55)" />
-          <circle cx="0" cy="-6" r="3.5" fill="#ffe7b0" />
-          <path d={`M ${-width/2+4} 18 H ${width/2-4}`} stroke="#ffe0a0" strokeWidth="1.4" />
-          <path d={`M ${-width/2-8} -8 Q 0 -38 ${width/2+8} -8`} className="niche-glow" />
-        </> : <path d={`M ${-width/2+4} 12 Q 0 -4 ${width/2-4} 12`} className="empty-niche-mark" />}
-        <path d={`M ${-width/2-5} 23 H ${width/2+5}`} className="niche-sill" />
-        <text x="0" y="34" textAnchor="middle" className="niche-number">{String(i+1).padStart(2,"0")}</text>
-      </g>;
-    })}
-  </g>;
-}
-
-function TowerArtwork({ watchedCount }: { watchedCount: number }) {
-  const segments = useMemo(() => visibleSegments(), []);
-  const progressSegments = useMemo(() => visibleSegments(1800, watchedCount > 1 ? (watchedCount - 1) / 99 : 0), [watchedCount]);
-  return <svg className="babylon-svg" viewBox="0 0 1000 900" role="img" aria-label={`Teraslı Babil Sinema Kulesi, ${watchedCount} / 100 izlenen içerik`}>
-    <defs>
-      <linearGradient id="basalt" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#161412"/><stop offset=".48" stopColor="#2d251e"/><stop offset="1" stopColor="#12100e"/>
-      </linearGradient>
-      <linearGradient id="terrace-wall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#907452"/><stop offset=".22" stopColor="#4b3a2b"/><stop offset="1" stopColor="#211a15"/>
-      </linearGradient>
-      <linearGradient id="walkway" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#d0b184"/><stop offset=".22" stopColor="#806448"/><stop offset="1" stopColor="#30251c"/>
-      </linearGradient>
-      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#fff0bb"/><stop offset=".5" stopColor="#c69a56"/><stop offset="1" stopColor="#6c4825"/>
-      </linearGradient>
-      {Array.from({length:360},(_,h)=><linearGradient key={h} id={`poster-${h}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={`hsl(${h},62%,62%)`}/><stop offset="1" stopColor={`hsl(${(h+36)%360},65%,13%)`}/></linearGradient>)}
-      <filter id="amber-glow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="7"/></filter>
-      <filter id="tower-shadow" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>
-    </defs>
-
-    <g className="sky-stars">{Array.from({length:54},(_,i)=><circle key={i} cx={(i*173+41)%940+30} cy={(i*97+23)%290+18} r={i%5===0?1.8:.9} className="sky-star"/>)}</g>
-    <g className="tower-clouds"><path d="M0 340 Q100 285 205 326 T410 320 T620 326 T820 310 T1000 335 V500 H0Z"/><path d="M0 425 Q140 365 270 408 T520 395 T770 410 T1000 385 V530 H0Z"/></g>
-
-    <ellipse cx="500" cy="830" rx="425" ry="42" className="tower-ground-shadow"/>
-    <path d="M100 815 L900 815 L858 858 L142 858Z" className="tower-foundation"/>
-    <path d="M110 815 H890" className="tower-foundation-line"/>
-
-    {/* Solid, opaque truncated-cone masonry core */}
-    <path d="M145 814 C190 650 265 495 330 350 C390 220 430 160 500 145 C570 160 610 220 670 350 C735 495 810 650 855 814Z" fill="url(#basalt)" stroke="#72583e" strokeWidth="4"/>
-    <path d="M190 790 C245 630 305 495 365 360 C420 235 450 185 500 175 C550 185 580 235 635 360 C695 495 755 630 810 790" fill="none" stroke="#080706" strokeWidth="18" opacity=".55"/>
-    <g className="masonry-course">
-      <path d="M185 735 Q500 775 815 735 M225 645 Q500 687 775 645 M270 555 Q500 595 730 555 M310 465 Q500 505 690 465 M355 375 Q500 413 645 375 M400 285 Q500 315 600 285" />
-      <path d="M250 680 L285 690 M715 680 L750 690 M300 590 L335 600 M665 590 L700 600 M345 500 L375 508 M625 500 L655 508 M390 410 L420 418 M580 410 L610 418" />
-    </g>
-
-    {/* Each visible front-facing helix section is a thick terrace: wall + projecting elliptical walkway */}
-    {segments.map((points,i)=><g key={i} className="terrace-segment">
-      <path d={ribbonPath(points,35)} className="terrace-wall"/>
-      <path d={rampLine(points,-34)} className="terrace-upper-edge"/>
-      <path d={rampLine(points,34)} className="terrace-lower-edge"/>
-      <path d={rampLine(points,24)} className="terrace-shadow-line"/>
-      <path d={rampLine(points,-35)} className="walkway-top"/>
-      <path d={rampLine(points,-28)} className="walkway-highlight"/>
-      {points.filter((_,j)=>j%36===0).map((p,j)=><path key={j} d={`M ${p.x-7} ${p.y-36} l 0 -9 q 7 -5 14 0 l 0 9`} className="terrace-baluster"/> )}
-    </g>)}
-
-    {/* Front face niches are embedded into the stone wall, never floating in front of the whole tower */}
-    <Niches watchedCount={watchedCount}/>
-
-    {progressSegments.map((points,i)=><path key={i} d={rampLine(points,31)} className="terrace-progress"/> )}
-
-    {/* Unified elliptical perspective for the upper temple and its terrace */}
-    <g className="summit-temple">
-      <ellipse cx="500" cy="160" rx="100" ry="25" className="temple-shadow"/>
-      <path d="M400 150 Q500 181 600 150 L586 119 Q500 145 414 119Z" className="temple-terrace"/>
-      <ellipse cx="500" cy="119" rx="86" ry="22" className="temple-drum"/>
-      <path d="M414 119 Q420 76 500 62 Q580 76 586 119 Q500 145 414 119Z" className="temple-dome"/>
-      <ellipse cx="500" cy="75" rx="65" ry="17" className="temple-dome-ring"/>
-      <path d="M430 107 Q500 127 570 107 M420 124 Q500 149 580 124" className="temple-bands"/>
-      <path d="M435 116 V86 Q442 77 450 86 V119 M470 123 V81 Q478 72 486 81 V126 M514 126 V81 Q522 72 530 81 V123 M550 119 V86 Q558 77 565 86 V116" className="temple-columns"/>
-      <path d="M500 61 V39" className="temple-finial"/>
-    </g>
-
-    {watchedCount === 100 && <g className="completion-beam"><path d="M500 42 L500 -35" /><path d="M500 42 L484 -28 L516 -28Z"/></g>}
-  </svg>;
+interface SlotData {
+  index: number;
+  x: number;
+  y: number;
+  scaleX: number;
+  width: number;
+  height: number;
+  skewY: number;
+  depth: number;
+  hue: number;
 }
 
 export default function PosterWall() {
-  const [watchedCount,setWatchedCount]=useState(0);
-  const progress=watchedCount/TOTAL_POSTERS;
-  const atmosphereStyle={
-    "--earth-opacity":1-progress*.92,
-    "--cloud-opacity":.12+progress*.55,
-    "--space-opacity":progress,
-    "--star-opacity":.2+progress*.8,
+  const [watchedCount, setWatchedCount] = useState(0);
+  const progress = watchedCount / TOTAL_SLOTS;
+  const completedFloors = Math.floor(watchedCount / 10);
+
+  // 100 posterin silindirik koni üzerindeki kesin sarmal koordinatları
+  const { visibleSlots, spiralRibbons } = useMemo(() => {
+    const slots: SlotData[] = [];
+
+    for (let i = 0; i < TOTAL_SLOTS; i++) {
+      const t = i / (TOTAL_SLOTS - 1); // 0 (taban) -> 1 (zirve)
+      // Başlangıç açısı -Math.PI/2 (sol kenar) ile sağa doğru döner
+      const theta = -Math.PI * 0.45 + t * TURNS * Math.PI * 2;
+      const depth = Math.cos(theta); // +1: tam ön merkez, 0: kenar, -1: arka
+
+      // Sadece ön yüzeydeki (kulenin bize bakan yarısındaki) yuvaları çiz
+      if (depth >= -0.08) {
+        // Tabanda 340 yarıçap, zirvede 95 yarıçap
+        const radius = 340 * (1 - t * 0.72);
+        const x = 500 + Math.sin(theta) * radius;
+        const y = 785 - t * 610;
+
+        // Perspektif daralması: kenarlara kıvrıldıkça yatayda incelir
+        const perspective = Math.max(0.18, depth);
+        const baseWidth = 42 * (1 - t * 0.38);
+        const baseHeight = 56 * (1 - t * 0.35);
+
+        // Rampanın yukarı tırmanış eğimi (soldan sağa hafif yukarı)
+        const skewY = -5.5 * perspective;
+
+        slots.push({
+          index: i,
+          x,
+          y,
+          scaleX: perspective,
+          width: baseWidth,
+          height: baseHeight,
+          skewY,
+          depth,
+          hue: (i * 31 + 24) % 360,
+        });
+      }
+    }
+
+    // Arkadan öne doğru sırala (kenardakiler altta, tam ortadakiler en üstte)
+    slots.sort((a, b) => a.depth - b.depth);
+
+    // Her tur için taş teras yürüme yolu şeritleri (5 ön şerit)
+    const ribbons: { d: string; key: number }[] = [];
+    for (let turn = 0; turn < TURNS; turn++) {
+      const pointsTop: string[] = [];
+      const pointsBottom: string[] = [];
+      const steps = 36;
+
+      for (let s = 0; s <= steps; s++) {
+        const localFrac = s / steps; // 0 (sol kenar) -> 1 (sağ kenar)
+        const t = (turn + localFrac * 0.5) / TURNS;
+        if (t > 1) break;
+
+        const angle = -Math.PI / 2 + localFrac * Math.PI;
+        const r = 344 * (1 - t * 0.72);
+        const px = 500 + Math.sin(angle) * r;
+        const py = 792 - t * 610 + Math.cos(angle) * 14; // Hafif aşağı bombeli elips kavisi
+        const thickness = 14 * (1 - t * 0.4);
+
+        pointsTop.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+        pointsBottom.unshift(`${px.toFixed(1)},${(py + thickness).toFixed(1)}`);
+      }
+
+      if (pointsTop.length > 2) {
+        ribbons.push({
+          key: turn,
+          d: `M ${pointsTop.join(" L ")} L ${pointsBottom.join(" L ")} Z`,
+        });
+      }
+    }
+
+    return { visibleSlots: slots, spiralRibbons: ribbons };
+  }, []);
+
+  const atmosphereStyle = {
+    "--tower-progress": progress,
+    "--sky-warmth": 1 - progress,
   } as CSSProperties;
-  return <main className="babylon-page helix-page" style={atmosphereStyle}>
-    <div className="atmosphere-earth"/><div className="atmosphere-clouds"/><div className="atmosphere-space"/>
-    <header className="babylon-header">
-      <div className="brand-block"><span className="eyebrow">CINE BABYLON TOWER · YOUR FILM JOURNEY</span><h1>Babil Sinema Kulesi</h1><p>Her izleme, taş teraslarda zirveye doğru yeni bir kat oluşturur.</p></div>
-      <div className="test-controls" aria-label="Kule test kontrolleri"><span className="test-label">TEST KONTROLÜ</span>
-        <button type="button" onClick={()=>setWatchedCount(c=>Math.min(100,c+1))} disabled={watchedCount===100}>+1 İçerik İzle</button>
-        <button type="button" onClick={()=>setWatchedCount(c=>Math.min(100,c+10))} disabled={watchedCount===100}>+10 İçerik İzle</button>
-        <button type="button" className="reset-button" onClick={()=>setWatchedCount(0)}>Sıfırla</button>
-      </div>
-    </header>
-    <section className="tower-scene">
-      <div className="tower-caption"><span>SARMAL YÜKSELİŞ</span><strong>{String(watchedCount).padStart(3,"0")} <i>/ 100</i></strong><div className="progress-track"><span style={{width:`${progress*100}%`}}/></div><small>{Math.floor(watchedCount/10)} / 10 TAM TUR DİLİMİ</small></div>
-      <div className="tower-visual"><TowerArtwork watchedCount={watchedCount}/></div>
-      <div className="tower-legend"><span><i className="legend-empty"/> BOŞ NİŞ</span><span><i className="legend-poster"/> İZLENEN POSTER</span><span><i className="legend-gold"/> TAŞ TERAS IŞIĞI</span></div>
-    </section>
-    <footer className="babylon-footer"><span>100 POSTER · 5 HELİS TURU · TERASLI TAŞ MİMARİ</span><span>{watchedCount===100?"KULE TAMAMLANDI · ZİRVE IŞIĞI YANDI":`${100-watchedCount} İÇERİK DAHA · İNŞAAT SÜRÜYOR`}</span></footer>
-  </main>;
+
+  return (
+    <main className="babylon-page" style={atmosphereStyle}>
+      <div className="atmosphere-earth" />
+      <div className="atmosphere-clouds" />
+      <div className="atmosphere-space" />
+
+      <header className="babylon-header">
+        <div className="brand-block">
+          <span className="eyebrow">CINE BABYLON TOWER · YOUR FILM JOURNEY</span>
+          <h1>Babil Sinema Kulesi</h1>
+          <p>Her izlenen içerik sarmal taş teraslarda zirveye doğru yeni bir ışık yakar.</p>
+        </div>
+        <div className="test-controls" aria-label="Kule test kontrolleri">
+          <span className="test-label">TEST KONTROLÜ</span>
+          <button
+            type="button"
+            onClick={() => setWatchedCount((c) => Math.min(TOTAL_SLOTS, c + 1))}
+            disabled={watchedCount === TOTAL_SLOTS}
+          >
+            +1 İçerik İzle
+          </button>
+          <button
+            type="button"
+            onClick={() => setWatchedCount((c) => Math.min(TOTAL_SLOTS, c + 10))}
+            disabled={watchedCount === TOTAL_SLOTS}
+          >
+            +10 İçerik İzle
+          </button>
+          <button
+            type="button"
+            className="reset-button"
+            onClick={() => setWatchedCount(0)}
+          >
+            Sıfırla
+          </button>
+        </div>
+      </header>
+
+      <section className="tower-scene">
+        <div className="tower-caption">
+          <span>SARMAL YÜKSELİŞ</span>
+          <strong>
+            {String(watchedCount).padStart(3, "0")} <i>/ 100</i>
+          </strong>
+          <div className="progress-track">
+            <span style={{ width: `${progress * 100}%` }} />
+          </div>
+          <small>{completedFloors} / 10 KATMAN AYDINLANDI</small>
+        </div>
+
+        <div className="tower-visual">
+          <svg
+            className="babylon-svg"
+            viewBox="0 0 1000 880"
+            role="img"
+            aria-label={`Sarmal Babil Sinema Kulesi. ${watchedCount} / 100 yuva dolu.`}
+          >
+            <defs>
+              {/* Kule konisi dışına taşmayı %100 engelleyen kesin kırpma maskesi */}
+              <clipPath id="tower-cone-clip">
+                <path d="M 145 815 L 402 155 L 598 155 L 855 815 Z" />
+              </clipPath>
+
+              {/* Silindirik derinlik veren 3 boyutlu taş gövde gradyanı */}
+              <linearGradient id="babylon-body-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#0d0b0a" />
+                <stop offset="22%" stopColor="#261f19" />
+                <stop offset="50%" stopColor="#3b3026" />
+                <stop offset="78%" stopColor="#221c16" />
+                <stop offset="100%" stopColor="#0b0908" />
+              </linearGradient>
+
+              {/* Taş teras yürüme yolu gradyanı */}
+              <linearGradient id="terrace-ledge-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#3d3022" />
+                <stop offset="50%" stopColor="#c9a36b" />
+                <stop offset="100%" stopColor="#33281c" />
+              </linearGradient>
+
+              {/* Zirve tapınağı altın gradyanı */}
+              <linearGradient id="crown-gold-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#ffe7b3" />
+                <stop offset="55%" stopColor="#c59449" />
+                <stop offset="100%" stopColor="#5c4018" />
+              </linearGradient>
+
+              <filter id="slot-amber-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            {/* Zemin Gölgesi ve Kaide */}
+            <ellipse cx="500" cy="825" rx="410" ry="26" fill="rgba(0,0,0,0.65)" />
+            <path d="M 120 815 L 880 815 L 910 838 L 90 838 Z" fill="#1b1612" stroke="#594631" strokeWidth="1.2" />
+
+            {/* Kule Ana Taş Gövdesi (Kesik Koni) */}
+            <path
+              d="M 150 815 L 404 155 L 596 155 L 850 815 Z"
+              fill="url(#babylon-body-grad)"
+              stroke="#4a3b2c"
+              strokeWidth="1.5"
+            />
+
+            {/* Kule İçindeki Tüm Sarmal Teras ve Posterler (Koniden taşmaz) */}
+            <g clipPath="url(#tower-cone-clip)">
+              {/* 1. Poster Yuvaları (Kemerli Taş Nişler) */}
+              {visibleSlots.map((slot) => {
+                const isWatched = slot.index < watchedCount;
+                const w = slot.width;
+                const h = slot.height;
+                const archR = w / 2;
+                const bodyH = h - archR;
+                // Kemer yolu (altı düz, üstü yarım daire Babil kemeri)
+                const archPath = `M ${-w / 2} 0 L ${-w / 2} ${-bodyH} A ${archR} ${archR} 0 0 1 ${w / 2} ${-bodyH} L ${w / 2} 0 Z`;
+
+                return (
+                  <g
+                    key={slot.index}
+                    transform={`translate(${slot.x.toFixed(1)}, ${slot.y.toFixed(1)}) skewY(${slot.skewY.toFixed(2)}) scale(${slot.scaleX.toFixed(3)}, 1)`}
+                    opacity={0.45 + slot.depth * 0.55}
+                  >
+                    {/* Dış Taş Kemer Çerçevesi */}
+                    <path
+                      d={archPath}
+                      fill={isWatched ? `hsl(${slot.hue}, 58%, 42%)` : "#120f0d"}
+                      stroke={isWatched ? "#ffd88a" : "#6b553c"}
+                      strokeWidth={isWatched ? 1.8 : 1.1}
+                      filter={isWatched ? "url(#slot-amber-glow)" : undefined}
+                    />
+
+                    {/* İzlenen içerik varsa iç parıltı ve poster detayı */}
+                    {isWatched ? (
+                      <g>
+                        <path
+                          d={archPath}
+                          fill="url(#crown-gold-grad)"
+                          opacity="0.28"
+                        />
+                        <circle
+                          cx="0"
+                          cy={-h * 0.48}
+                          r={w * 0.22}
+                          fill="#fff3d1"
+                          opacity="0.85"
+                        />
+                      </g>
+                    ) : (
+                      /* Boş yuva iç derinlik çizgisi */
+                      <line
+                        x1="0"
+                        y1={-h * 0.2}
+                        x2="0"
+                        y2={-h * 0.72}
+                        stroke="#2e251c"
+                        strokeWidth="1"
+                        strokeDasharray="2 2"
+                      />
+                    )}
+                  </g>
+                );
+              })}
+
+              {/* 2. Sarmal Taş Yürüme Yolları (Posterlerin hemen altından geçen pervazlar) */}
+              {spiralRibbons.map((ribbon) => (
+                <path
+                  key={ribbon.key}
+                  d={ribbon.d}
+                  fill="url(#terrace-ledge-grad)"
+                  stroke="#241c14"
+                  strokeWidth="1"
+                />
+              ))}
+            </g>
+
+            {/* Zirve Gözlem Tapınağı (Uyumlu Aşağı Bombeli Elips Perspektifi) */}
+            <g transform="translate(500, 155)">
+              {/* Tapınak Taban Halkası */}
+              <ellipse
+                cx="0"
+                cy="0"
+                rx="102"
+                ry="16"
+                fill="#292018"
+                stroke="#c99b52"
+                strokeWidth="1.8"
+              />
+              {/* Tapınak Gövdesi */}
+              <path
+                d="M -86 -2 L -74 -48 L 74 -48 L 86 -2 A 86 14 0 0 1 -86 -2 Z"
+                fill="url(#babylon-body-grad)"
+                stroke="#b88942"
+                strokeWidth="1.4"
+              />
+              {/* Tapınak Üst Kubbesi */}
+              <path
+                d="M -74 -48 Q 0 -105 74 -48 A 74 12 0 0 1 -74 -48 Z"
+                fill="url(#crown-gold-grad)"
+                opacity={watchedCount === TOTAL_SLOTS ? 1 : 0.72}
+              />
+              {/* Zirve Alemi ve Tamamlanma Işığı */}
+              <line x1="0" y1="-76" x2="0" y2="-106" stroke="#ffe5a3" strokeWidth="2.5" />
+              <circle
+                cx="0"
+                cy="-110"
+                r={watchedCount === TOTAL_SLOTS ? 7 : 4}
+                fill="#fff2cc"
+                filter={watchedCount === TOTAL_SLOTS ? "url(#slot-amber-glow)" : undefined}
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div className="tower-legend">
+          <span><i className="legend-empty" /> BOŞ NİŞ</span>
+          <span><i className="legend-poster" /> İZLENEN POSTER</span>
+          <span><i className="legend-gold" /> SARMAL TAŞ TERAS</span>
+        </div>
+      </section>
+
+      <footer className="babylon-footer">
+        <span>100 POSTER YUVASI · 5 SARMAL TUR · BABİL MİMARİSİ</span>
+        <span>
+          {watchedCount === TOTAL_SLOTS
+            ? "KULE TAMAMLANDI · ZİRVE TAPINAĞI AYDINLANDI"
+            : `${TOTAL_SLOTS - watchedCount} İÇERİK DAHA · YÜKSELİŞ SÜRÜYOR`}
+        </span>
+      </footer>
+    </main>
+  );
 }
