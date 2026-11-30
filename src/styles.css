@@ -960,4 +960,8 @@ body {
   white-space: nowrap;
   font-family: Arial, sans-serif;
   line-height: 1;
+  transform: none;
+}
+.dvd-measurement-case .dvd-measurement-number {
+  transform: none;
 }
