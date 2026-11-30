@@ -64,17 +64,22 @@ function MeasurementCase({ index, title }: { index: number; title: string }) {
 
     const fitTitle = () => {
       const numberElement = caseElement.querySelector<HTMLElement>(".dvd-measurement-number");
-      const availableLength = caseElement.clientHeight - (numberElement?.offsetWidth ?? 0) - 8;
+      // Scale typography from the actual DVD-case height, not from fixed screen pixels.
+      const baseFontSize = caseElement.clientHeight * 0.051;
+      if (baseFontSize <= 0) return;
+      if (numberElement) numberElement.style.fontSize = baseFontSize + "px";
+
+      const availableLength = caseElement.clientHeight - (numberElement?.offsetWidth ?? 0) - 2;
       if (availableLength <= 0) return;
 
-      // Give the title the full usable spine length and fit it into at most two lines.
+      // Keep the title proportional to the case and fit it into at most two lines.
       titleElement.style.width = availableLength + "px";
-      let fontSize = 7;
+      let fontSize = baseFontSize;
       titleElement.style.fontSize = fontSize + "px";
-      while (fontSize > 3.5) {
+      while (fontSize > baseFontSize * 0.5) {
         const lineHeight = parseFloat(getComputedStyle(titleElement).lineHeight) || fontSize * 1.05;
         if (titleElement.scrollHeight <= lineHeight * 2 + 1) break;
-        fontSize -= 0.5;
+        fontSize -= Math.max(0.25, baseFontSize * 0.07);
         titleElement.style.fontSize = fontSize + "px";
       }
     };
