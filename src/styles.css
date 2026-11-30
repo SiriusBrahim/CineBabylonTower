@@ -883,8 +883,8 @@ body {
 .dvd-measurement-side-shelf {
   grid-row: 1 / 12;
   min-width: 0;
-  background: linear-gradient(90deg, #171717 0%, #555 18%, #343434 52%, #1e1e1e 100%);
-  border: 1px solid #080808;
+  background: linear-gradient(90deg, #6b472b 0%, #c49a68 18%, #91643d 52%, #5a3924 100%);
+  border: 1px solid #2b1a10;
   box-sizing: border-box;
 }
 .dvd-measurement-side-shelf-left { grid-column: 1; }
@@ -892,8 +892,8 @@ body {
 .dvd-measurement-horizontal-shelf {
   grid-column: 1 / 6;
   min-width: 0;
-  background: linear-gradient(180deg, #666 0%, #3d3d3d 32%, #1b1b1b 100%);
-  border: 1px solid #080808;
+  background: linear-gradient(180deg, #d2ad7c 0%, #a8794e 32%, #68452d 100%);
+  border: 1px solid #2b1a10;
   box-sizing: border-box;
 }
 .dvd-measurement-horizontal-shelf:nth-of-type(3) { grid-row: 1; }
