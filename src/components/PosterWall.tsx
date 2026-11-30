@@ -99,30 +99,41 @@ function MeasurementCase({ index, title }: { index: number; title: string }) {
   );
 }
 
+function MeasurementRack({ rackIndex }: { rackIndex: number }) {
+  return (
+    <div className="dvd-measurement-canvas" aria-label={`DVD rafı ${rackIndex + 1}, 50 kutu`}>
+      <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
+      <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
+      <div className="dvd-measurement-horizontal-shelf" aria-label="Üst yatay raf tahtası" />
+      {Array.from({ length: 5 }, (_, rowIndex) => (
+        <div className="dvd-measurement-case-row" key={rowIndex}>
+          {Array.from({ length: 10 }, (_, columnIndex) => {
+            const localIndex = rowIndex * 10 + columnIndex;
+            return (
+              <MeasurementCase
+                key={localIndex}
+                index={rackIndex * 50 + localIndex}
+                title={films[localIndex]}
+              />
+            );
+          })}
+        </div>
+      ))}
+      {Array.from({ length: 4 }, (_, index) => (
+        <div className="dvd-measurement-horizontal-shelf" key={index} aria-label={`DVD sıraları arasındaki yatay raf tahtası ${index + 1}`} />
+      ))}
+      <div className="dvd-measurement-horizontal-shelf" aria-label="Alt yatay raf tahtası" />
+    </div>
+  );
+}
+
 export default function PosterWall() {
   return (
-    <main className="dvd-measurement-page" aria-label="50 DVD kutusu ve raf ölçü alanı">
-      <div className="dvd-measurement-canvas">
-        <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
-        <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
-
-        <div className="dvd-measurement-horizontal-shelf" aria-label="Üst yatay raf tahtası" />
-        {Array.from({ length: 5 }, (_, rowIndex) => (
-          <div className="dvd-measurement-case-row" key={rowIndex}>
-            {Array.from({ length: 10 }, (_, columnIndex) => {
-              const index = rowIndex * 10 + columnIndex;
-              return <MeasurementCase key={index} index={index} title={films[index]} />;
-            })}
-          </div>
+    <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş üç DVD rafı, toplam 150 kutu">
+      <div className="dvd-measurement-rack-group">
+        {Array.from({ length: 3 }, (_, rackIndex) => (
+          <MeasurementRack key={rackIndex} rackIndex={rackIndex} />
         ))}
-        {Array.from({ length: 4 }, (_, index) => (
-          <div
-            className="dvd-measurement-horizontal-shelf"
-            key={index}
-            aria-label={`DVD sıraları arasındaki yatay raf tahtası ${index + 1}`}
-          />
-        ))}
-        <div className="dvd-measurement-horizontal-shelf" aria-label="Alt yatay raf tahtası" />
       </div>
     </main>
   );
