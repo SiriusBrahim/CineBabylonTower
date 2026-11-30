@@ -742,3 +742,44 @@ body { background: #11100e; color: #eee4d4; }
   .dvd-shelf, .film-modal-backdrop, .dvd-open-dialog { animation: none; }
   .dvd-case { transition: none; }
 }
+
+
+/* One physical DVD case per watched film; long shelves scroll horizontally. */
+.dvd-row {
+  justify-content: flex-start;
+  gap: 3px;
+  min-height: 94px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 8px 7px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 137, 88, .65) rgba(25, 17, 12, .55);
+}
+.dvd-case {
+  flex: 0 0 22px;
+  width: 22px;
+  min-width: 22px;
+  height: clamp(62px, 7vw, 82px);
+  cursor: pointer;
+}
+.dvd-case:focus-visible {
+  outline: 2px solid #e2bd86;
+  outline-offset: 2px;
+}
+.case-spine-title {
+  max-height: 60px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .dvd-row {
+    gap: 3px;
+    min-height: 83px;
+  }
+  .dvd-case {
+    flex-basis: 20px;
+    width: 20px;
+    min-width: 20px;
+    height: 68px;
+  }
+}
