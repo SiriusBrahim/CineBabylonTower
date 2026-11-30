@@ -909,7 +909,7 @@ body {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   /* One 1/47 rack-width unit: keeps the 0.15 : 0.05 case-to-gap ratio at every viewport size. */
-  column-gap: 2.1276595745%;
+  column-gap: 2.5641025641%;
 }
 .dvd-measurement-case-row:nth-of-type(4) { grid-row: 2; }
 .dvd-measurement-case-row:nth-of-type(5) { grid-row: 4; }
