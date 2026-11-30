@@ -847,3 +847,47 @@ body { background: #11100e; color: #eee4d4; }
   .dvd-rack-canvas .dvd-case { width: min(100%, 34px); height: 51px; }
   .dvd-rack-canvas .case-spine-title { font-size: 5px; max-height: 35px; }
 }
+
+
+/* Minimal measurement view: 50 DVD cases, 10 columns x 5 rows. */
+html, body, #root {
+  min-height: 100%;
+  height: auto;
+  overflow: auto;
+}
+body {
+  background: #171717;
+}
+.dvd-measurement-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 12px;
+  background: #171717;
+}
+.dvd-measurement-canvas {
+  width: min(90vw, 300px);
+  aspect-ratio: 3 / 14;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  background: #252525;
+}
+.dvd-measurement-case {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #080808;
+  background: linear-gradient(90deg, #303030 0%, #555 18%, #292929 52%, #414141 100%);
+  color: #ddd;
+}
+.dvd-measurement-case span {
+  writing-mode: vertical-rl;
+  font: 7px/1 Arial, sans-serif;
+  opacity: .75;
+}
