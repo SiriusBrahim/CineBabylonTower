@@ -849,7 +849,7 @@ body { background: #11100e; color: #eee4d4; }
 }
 
 
-/* Minimal measurement view: 50 DVD cases, 10 columns x 5 rows. */
+/* Minimal measurement view: 50 DVD cases with two side shelf boards. */
 html, body, #root {
   min-height: 100%;
   height: auto;
@@ -859,21 +859,43 @@ body {
   background: #171717;
 }
 .dvd-measurement-page {
-  min-height: 100vh;
+  min-height: 100svh;
+  height: 100svh;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding: 24px 12px;
+  align-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
   background: #171717;
 }
 .dvd-measurement-canvas {
-  width: min(90vw, 300px);
-  aspect-ratio: 3 / 14;
+  height: min(calc(100svh - 24px), 100%);
+  width: auto;
+  max-width: calc(100vw - 24px);
+  aspect-ratio: 47 / 152;
+  display: grid;
+  grid-template-columns: 3fr 1fr 39fr 1fr 3fr;
+  min-width: 0;
+  min-height: 0;
+}
+.dvd-measurement-side-shelf {
+  min-width: 0;
+  background: linear-gradient(90deg, #171717 0%, #555 18%, #343434 52%, #1e1e1e 100%);
+  border: 1px solid #080808;
+  box-sizing: border-box;
+}
+.dvd-measurement-side-gap {
+  min-width: 0;
+}
+.dvd-measurement-cases {
+  min-width: 0;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   grid-template-rows: repeat(5, minmax(0, 1fr));
-  gap: 0;
-  background: #252525;
+  column-gap: calc((100svh - 24px) / 152);
+  row-gap: calc(3 * (100svh - 24px) / 152);
 }
 .dvd-measurement-case {
   min-width: 0;
@@ -883,6 +905,7 @@ body {
   justify-content: center;
   overflow: hidden;
   border: 1px solid #080808;
+  box-sizing: border-box;
   background: linear-gradient(90deg, #303030 0%, #555 18%, #292929 52%, #414141 100%);
   color: #ddd;
 }
@@ -890,22 +913,4 @@ body {
   writing-mode: vertical-rl;
   font: 7px/1 Arial, sans-serif;
   opacity: .75;
-}
-
-
-/* Fit the 39:152 canvas, including horizontal and vertical case gaps, inside the viewport. */
-.dvd-measurement-page {
-  min-height: 100svh;
-  height: 100svh;
-  padding: 12px;
-  align-items: center;
-  overflow: hidden;
-}
-.dvd-measurement-canvas {
-  height: min(calc(100svh - 24px), 100%);
-  width: auto;
-  max-width: calc(100vw - 24px);
-  aspect-ratio: 39 / 152;
-  column-gap: calc(3 * (100svh - 24px) / 152);
-  row-gap: calc(3 * (100svh - 24px) / 152);
 }
