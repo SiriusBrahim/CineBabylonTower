@@ -893,7 +893,7 @@ body {
 }
 
 
-/* Fit the 39:140 canvas, including nine horizontal 0.05-unit gaps, inside the viewport. */
+/* Fit the 39:152 canvas, including horizontal and vertical case gaps, inside the viewport. */
 .dvd-measurement-page {
   min-height: 100svh;
   height: 100svh;
@@ -905,7 +905,7 @@ body {
   height: min(calc(100svh - 24px), 100%);
   width: auto;
   max-width: calc(100vw - 24px);
-  aspect-ratio: 39 / 140;
-  column-gap: calc((100svh - 24px) / 140);
-  row-gap: 0;
+  aspect-ratio: 39 / 152;
+  column-gap: calc(3 * (100svh - 24px) / 152);
+  row-gap: calc(3 * (100svh - 24px) / 152);
 }
