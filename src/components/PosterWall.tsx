@@ -117,25 +117,32 @@ export default function PosterWall() {
                   </div>
                 </div>
 
-                <div className="dvd-row" aria-label={`${shelf.title}: ${shelfFilmCount} film kutusu`}>
-                  {Array.from({ length: shelfFilmCount }, (_, caseIndex) => {
-                    const collectionIndex = shelf.from + caseIndex;
-                    const film = getFilmForCase(collectionIndex);
-                    return (
-                      <button
-                        type="button"
-                        className="dvd-case case-filled"
-                        key={collectionIndex}
-                        aria-label={`${film.title} film bilgilerini aç`}
-                        onClick={() => setSelectedFilm({ film, shelfId: shelf.id, caseNumber: collectionIndex + 1 })}
-                      >
-                        <span className="case-top-mark">CB</span>
-                        <span className="case-spine-title">{film.title}</span>
-                        <span className="case-index">{String(collectionIndex + 1).padStart(2, "0")}</span>
-                        <i />
-                      </button>
-                    );
-                  })}
+                <div className="dvd-rack-canvases" aria-label={`${shelf.title}: ${shelfFilmCount} film kutusu`}>
+                  {Array.from({ length: Math.ceil(shelfFilmCount / 50) }, (_, rackIndex) => (
+                    <div className="dvd-rack-canvas" key={rackIndex}>
+                      <div className="rack-canvas-label">KOLEKSİYON MODÜLÜ {String(rackIndex + 1).padStart(2, "0")}</div>
+                      <div className="dvd-row">
+                        {Array.from({ length: Math.min(50, shelfFilmCount - rackIndex * 50) }, (_, slotIndex) => {
+                          const collectionIndex = shelf.from + rackIndex * 50 + slotIndex;
+                          const film = getFilmForCase(collectionIndex);
+                          return (
+                            <button
+                              type="button"
+                              className="dvd-case case-filled"
+                              key={collectionIndex}
+                              aria-label={`${film.title} film bilgilerini aç`}
+                              onClick={() => setSelectedFilm({ film, shelfId: shelf.id, caseNumber: collectionIndex + 1 })}
+                            >
+                              <span className="case-top-mark">CB</span>
+                              <span className="case-spine-title">{film.title}</span>
+                              <span className="case-index">{String(collectionIndex + 1).padStart(2, "0")}</span>
+                              <i />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
                 <div className="shelf-board"><span /><span /></div>
               </article>
