@@ -905,5 +905,7 @@ body {
   height: min(calc(100svh - 24px), 100%);
   width: auto;
   max-width: calc(100vw - 24px);
-  aspect-ratio: 3 / 14;
+  aspect-ratio: 39 / 140;
+  column-gap: calc((100svh - 24px) / 140);
+  row-gap: 0;
 }
