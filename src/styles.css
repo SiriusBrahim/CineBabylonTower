@@ -891,3 +891,19 @@ body {
   font: 7px/1 Arial, sans-serif;
   opacity: .75;
 }
+
+
+/* Fit the complete 3:14 canvas inside the visible viewport without distortion. */
+.dvd-measurement-page {
+  min-height: 100svh;
+  height: 100svh;
+  padding: 12px;
+  align-items: center;
+  overflow: hidden;
+}
+.dvd-measurement-canvas {
+  height: min(calc(100svh - 24px), 100%);
+  width: auto;
+  max-width: calc(100vw - 24px);
+  aspect-ratio: 3 / 14;
+}
