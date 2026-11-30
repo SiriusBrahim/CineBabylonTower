@@ -893,7 +893,7 @@ body {
 }
 
 
-/* Fit the complete 3:14 canvas inside the visible viewport without distortion. */
+/* Fit the 39:140 canvas, including nine horizontal 0.05-unit gaps, inside the viewport. */
 .dvd-measurement-page {
   min-height: 100svh;
   height: 100svh;
