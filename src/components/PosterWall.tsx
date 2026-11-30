@@ -12,7 +12,7 @@ const SHELVES = [
   { id: 7, title: "Üstat / Auteur Koleksiyoner", subtitle: "Ustalık düzeyinde sinema koleksiyonu", from: 2500, to: MAX_TEST_COUNT, range: "2.500+ film" },
 ];
 
-const TEST_FILMS = [
+const TEST_FILMS: Array<{ title: string; year: number | string; director: string; genre: string; runtime: string; rating: string; synopsis: string }> = [
   { title: "Blade Runner 2049", year: 2017, director: "Denis Villeneuve", genre: "Bilim Kurgu · Dram", runtime: "164 dk", rating: "8.0", synopsis: "İnsanlık ile yapay yaşam arasındaki sınırların bulanıklaştığı, hafıza ve kimlik üzerine görsel açıdan etkileyici bir bilim kurgu yolculuğu." },
   { title: "Interstellar", year: 2014, director: "Christopher Nolan", genre: "Bilim Kurgu · Macera", runtime: "169 dk", rating: "8.7", synopsis: "İnsanlığın geleceği için yıldızlararası bir yolculuğa çıkan bir ekibin, zaman ve aile bağlarıyla sınanan hikâyesi." },
   { title: "The Matrix", year: 1999, director: "Lana ve Lilly Wachowski", genre: "Bilim Kurgu · Aksiyon", runtime: "136 dk", rating: "8.7", synopsis: "Gerçekliğin doğasını sorgulayan bir bilgisayar korsanı, yaşadığı dünyanın ardındaki büyük yanılsamayla yüzleşir." },
