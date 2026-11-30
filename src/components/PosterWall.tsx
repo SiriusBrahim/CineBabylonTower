@@ -63,12 +63,19 @@ function MeasurementCase({ index, title }: { index: number; title: string }) {
     if (!caseElement || !titleElement) return;
 
     const fitTitle = () => {
-      titleElement.style.fontSize = "7px";
       const numberElement = caseElement.querySelector<HTMLElement>(".dvd-measurement-number");
       const availableLength = caseElement.clientHeight - (numberElement?.offsetWidth ?? 0) - 8;
-      const naturalLength = titleElement.scrollWidth;
-      if (naturalLength > 0 && availableLength > 0) {
-        titleElement.style.fontSize = String(Math.min(7, 7 * availableLength / naturalLength)) + "px";
+      if (availableLength <= 0) return;
+
+      // Give the title the full usable spine length and fit it into at most two lines.
+      titleElement.style.width = availableLength + "px";
+      let fontSize = 7;
+      titleElement.style.fontSize = fontSize + "px";
+      while (fontSize > 3.5) {
+        const lineHeight = parseFloat(getComputedStyle(titleElement).lineHeight) || fontSize * 1.05;
+        if (titleElement.scrollHeight <= lineHeight * 2 + 1) break;
+        fontSize -= 0.5;
+        titleElement.style.fontSize = fontSize + "px";
       }
     };
 
