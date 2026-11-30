@@ -507,3 +507,238 @@ body { background: #11100e; color: #eee4d4; }
   .case-spine-title { font-size: 5px; }
   .collection-footer { flex-direction: column; font-size: 7px; }
 }
+
+
+/* Progressive shelf unlocks and interactive open DVD case */
+.dvd-shelf { animation: shelf-reveal .55s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes shelf-reveal {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dvd-case {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+}
+.dvd-case.case-filled:hover {
+  transform: translateY(-8px) scale(1.035);
+  filter: brightness(1.24) drop-shadow(0 5px 7px rgba(0,0,0,.4));
+  z-index: 2;
+}
+.dvd-case.case-filled:focus-visible { outline: 2px solid #f1d09a; outline-offset: 3px; }
+.dvd-case:disabled { cursor: default; }
+.case-spine-title {
+  max-height: 62%;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.film-modal-backdrop {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(5,4,3,.82);
+  backdrop-filter: blur(9px);
+  animation: modal-backdrop-in .25s ease both;
+}
+@keyframes modal-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.dvd-open-dialog {
+  position: relative;
+  width: min(900px, 96vw);
+  padding: 28px;
+  border: 1px solid rgba(205,169,122,.5);
+  background:
+    linear-gradient(135deg, rgba(95,67,45,.95), rgba(37,26,19,.98) 42%, rgba(73,49,32,.98));
+  box-shadow: 0 30px 100px rgba(0,0,0,.65), inset 0 0 0 5px rgba(13,9,6,.35);
+  animation: case-open .55s cubic-bezier(.18,.78,.25,1) both;
+  transform-origin: center;
+}
+@keyframes case-open {
+  0% { opacity: 0; transform: perspective(1200px) rotateX(13deg) scale(.88) translateY(30px); }
+  100% { opacity: 1; transform: perspective(1200px) rotateX(0) scale(1) translateY(0); }
+}
+.dialog-close {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 11px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(225,194,156,.35);
+  border-radius: 50%;
+  background: rgba(10,8,6,.55);
+  color: #ead8be;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dialog-close:hover { background: rgba(174,119,67,.35); }
+.open-case-hinge {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 50%;
+  width: 13px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #1a120d, #b28a5e 38%, #24170f 70%, #0d0907);
+  box-shadow: 0 0 8px rgba(0,0,0,.55);
+}
+.open-case-hinge span {
+  position: absolute;
+  left: 3px;
+  top: 12%;
+  bottom: 12%;
+  width: 3px;
+  background: rgba(230,198,153,.4);
+}
+.open-case-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 440px;
+  border: 8px solid #20150f;
+  background: #17110d;
+  box-shadow: inset 0 0 0 1px rgba(217,177,127,.35), 0 8px 24px rgba(0,0,0,.4);
+}
+.case-inside-left, .case-inside-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 28px;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(171,126,79,.13), transparent 65%),
+    linear-gradient(135deg, #493322, #241911);
+}
+.case-inside-left {
+  align-items: center;
+  border-right: 1px solid rgba(220,180,130,.2);
+  box-shadow: inset -7px 0 14px rgba(0,0,0,.24);
+}
+.case-inside-right {
+  padding: 34px 32px;
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(165,119,72,.12), transparent 48%),
+    linear-gradient(145deg, #2d2118, #17110d);
+}
+.movie-poster {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 270px);
+  aspect-ratio: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 22px 18px;
+  border: 5px solid #d0b28b;
+  outline: 1px solid rgba(0,0,0,.8);
+  box-shadow: 0 15px 35px rgba(0,0,0,.58);
+  color: #f6e6cb;
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(205,155,94,.52), transparent 40%),
+    linear-gradient(160deg, #25313b, #10151d 55%, #4b3024);
+}
+.movie-poster::before, .movie-poster::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(235,202,151,.38);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+.movie-poster::before { width: 170%; height: 60%; left: -35%; top: 28%; }
+.movie-poster::after { width: 130%; height: 45%; left: -15%; top: 37%; }
+.movie-poster strong {
+  max-width: 100%;
+  color: #fff0d4;
+  font: 600 clamp(22px, 3vw, 34px)/.98 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+  text-shadow: 0 3px 10px rgba(0,0,0,.8);
+  overflow-wrap: anywhere;
+}
+.poster-overline, .poster-year { color: rgba(255,226,183,.82); font-size: 8px; font-weight: 700; letter-spacing: .2em; }
+.poster-year { align-self: flex-end; font: 18px Georgia, serif; }
+.poster-art-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 120px;
+  height: 120px;
+  top: 36%;
+  left: calc(50% - 60px);
+  border: 1px solid rgba(247,204,140,.62);
+  border-radius: 50%;
+  box-shadow: 0 0 35px rgba(224,164,92,.18), inset 0 0 28px rgba(224,164,92,.16);
+}
+.poster-art-1 { background: radial-gradient(circle at 50% 45%, #c08d53, transparent 18%), linear-gradient(150deg,#162d42,#11131d 60%,#765036); }
+.poster-art-2 { background: radial-gradient(ellipse at 55% 42%,#a7b9b9,transparent 20%),linear-gradient(145deg,#0c2227,#172d3d 52%,#8a603a); }
+.poster-art-3 { background: radial-gradient(circle at 50% 48%,#c4a36a,transparent 19%),linear-gradient(150deg,#30223a,#10101b 60%,#79533d); }
+.poster-art-4 { background: radial-gradient(ellipse at 50% 40%,#c68d5a,transparent 24%),linear-gradient(150deg,#253d3a,#111b20 58%,#8d543c); }
+.case-side-caption {
+  margin-top: 17px;
+  color: #a98a66;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-align: center;
+}
+.detail-kicker { color: #b99569; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+.case-inside-right h2 {
+  margin: 14px 0 6px;
+  color: #f0dfc5;
+  font: 500 clamp(25px, 3vw, 36px)/1.03 Georgia, serif;
+  letter-spacing: -.035em;
+}
+.detail-year { margin: 0; color: #a99883; font-size: 12px; }
+.detail-year span { color: #c19a69; padding: 0 5px; }
+.detail-rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 16px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(194,157,111,.22);
+  border-bottom: 1px solid rgba(194,157,111,.22);
+  color: #b8a58d;
+  font-size: 10px;
+}
+.detail-rating strong { color: #edc681; font: 20px Georgia, serif; }
+.film-metadata { margin: 0; }
+.film-metadata div { display: grid; grid-template-columns: 82px 1fr; gap: 10px; padding: 6px 0; }
+.film-metadata dt { color: #9a866e; font-size: 10px; }
+.film-metadata dd { margin: 0; color: #e2d1b9; font-size: 11px; }
+.detail-synopsis { margin-top: 13px; }
+.detail-synopsis > span { color: #b99569; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.detail-synopsis p { margin: 7px 0 0; color: #c4b5a1; font-size: 11px; line-height: 1.65; }
+.case-inside-right .case-side-caption { margin-top: auto; padding-top: 15px; text-align: left; }
+@media (max-width: 640px) {
+  .film-modal-backdrop { padding: 10px; align-items: center; }
+  .dvd-open-dialog { width: 100%; padding: 12px; }
+  .open-case-hinge { top: 12px; bottom: 12px; width: 8px; }
+  .open-case-inner { grid-template-columns: .82fr 1.18fr; min-height: 0; border-width: 5px; }
+  .case-inside-left { padding: 12px 8px; }
+  .case-inside-right { padding: 25px 13px 13px; }
+  .movie-poster { width: 100%; padding: 12px 8px; border-width: 3px; }
+  .movie-poster strong { font-size: clamp(15px, 5vw, 24px); }
+  .poster-overline { font-size: 5px; letter-spacing: .1em; }
+  .poster-year { font-size: 13px; }
+  .case-side-caption { font-size: 6px; letter-spacing: .08em; }
+  .detail-kicker { font-size: 6px; letter-spacing: .08em; }
+  .case-inside-right h2 { margin-top: 9px; font-size: clamp(18px, 5vw, 26px); }
+  .detail-year { font-size: 9px; }
+  .detail-rating { margin: 11px 0 8px; padding: 7px 0; font-size: 8px; }
+  .detail-rating strong { font-size: 16px; }
+  .film-metadata div { grid-template-columns: 54px 1fr; gap: 5px; padding: 4px 0; }
+  .film-metadata dt, .film-metadata dd { font-size: 8px; }
+  .detail-synopsis { margin-top: 8px; }
+  .detail-synopsis p { font-size: 9px; line-height: 1.45; }
+  .dialog-close { top: 3px; right: 3px; width: 27px; height: 27px; font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dvd-shelf, .film-modal-backdrop, .dvd-open-dialog { animation: none; }
+  .dvd-case { transition: none; }
+}
