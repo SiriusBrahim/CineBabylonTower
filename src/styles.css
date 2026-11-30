@@ -783,3 +783,67 @@ body { background: #11100e; color: #eee4d4; }
     height: 68px;
   }
 }
+
+
+/* Fixed rack canvas: exactly ten DVD positions per row and five rows per module. */
+.dvd-rack-canvases {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px 8px;
+  box-sizing: border-box;
+}
+.dvd-rack-canvas {
+  min-width: 0;
+  padding: 9px 10px 12px;
+  border: 1px solid rgba(190, 148, 99, .2);
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(12, 9, 7, .3), rgba(36, 24, 16, .18)),
+    repeating-linear-gradient(180deg, transparent 0, transparent 19%, rgba(191, 145, 91, .055) 20%, transparent 21%);
+  box-shadow: inset 0 0 18px rgba(0,0,0,.22);
+}
+.rack-canvas-label {
+  margin: 0 0 8px;
+  color: rgba(203, 169, 128, .58);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+.dvd-rack-canvas .dvd-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  align-items: end;
+}
+.dvd-rack-canvas .dvd-case {
+  justify-self: center;
+  width: min(100%, 58px);
+  min-width: 0;
+  height: clamp(54px, 6.2vw, 76px);
+  flex: none;
+}
+.dvd-rack-canvas .case-spine-title {
+  max-height: 48px;
+  font-size: 6px;
+  line-height: 1.05;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.dvd-rack-canvas .case-index {
+  font-size: 6px;
+}
+@media (max-width: 640px) {
+  .dvd-rack-canvases { padding: 8px 5px 6px; gap: 9px; }
+  .dvd-rack-canvas { padding: 7px 5px 9px; }
+  .rack-canvas-label { font-size: 7px; }
+  .dvd-rack-canvas .dvd-row { gap: 4px; }
+  .dvd-rack-canvas .dvd-case { width: min(100%, 34px); height: 51px; }
+  .dvd-rack-canvas .case-spine-title { font-size: 5px; max-height: 35px; }
+}
