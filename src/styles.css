@@ -298,3 +298,212 @@ button { font: inherit; }
   .tower-legend i { width: 8px; height: 8px; }
   .babylon-footer { width: calc(100% - 28px); padding-bottom: 12px; font-size: 6px; letter-spacing: .08em; }
 }
+
+
+/* DVD / VCD collection room — experimental watched-movies branch */
+html, body, #root { height: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+body { background: #11100e; color: #eee4d4; }
+.collection-page {
+  --wood: #39271d;
+  --wood-light: #6e4a32;
+  --brass: #bd9866;
+  min-height: 100vh;
+  padding: 30px clamp(18px, 5vw, 76px) 22px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(130,91,55,.2), transparent 45%),
+    linear-gradient(180deg, #171512 0%, #211a15 48%, #100e0c 100%);
+}
+.collection-header {
+  width: min(1320px, 100%);
+  margin: 0 auto 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.collection-eyebrow, .summary-kicker {
+  color: #bd9a70;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.collection-brand h1 {
+  margin: 9px 0 5px;
+  color: #f0e4d1;
+  font: 500 clamp(30px, 4vw, 48px)/1.05 Georgia, serif;
+  letter-spacing: -.035em;
+}
+.collection-brand p { margin: 0; color: #a99b8a; font-size: 13px; }
+.collection-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid rgba(194,157,111,.2);
+  background: rgba(10,9,8,.55);
+}
+.collection-test-label { padding: 0 8px; color: #a18a6e; font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.collection-controls button {
+  min-height: 35px;
+  padding: 0 13px;
+  border: 1px solid rgba(193,154,105,.4);
+  border-radius: 2px;
+  background: rgba(132,91,54,.22);
+  color: #ead9c1;
+  font-size: 11px;
+  cursor: pointer;
+}
+.collection-controls button:hover:not(:disabled) { background: rgba(171,121,73,.38); border-color: #cba879; }
+.collection-controls button:disabled { opacity: .35; cursor: default; }
+.collection-controls .collection-reset { color: #c49a8d; border-color: rgba(176,112,97,.38); background: rgba(100,48,40,.15); }
+.collection-summary {
+  width: min(1320px, 100%);
+  margin: 0 auto 28px;
+  padding: 17px 20px;
+  display: grid;
+  grid-template-columns: .7fr 1.4fr 1fr;
+  gap: 24px;
+  align-items: center;
+  border: 1px solid rgba(188,151,108,.2);
+  background: linear-gradient(100deg, rgba(53,38,27,.78), rgba(24,21,18,.82));
+  box-shadow: 0 14px 38px rgba(0,0,0,.2);
+}
+.collection-summary > div { min-width: 0; }
+.collection-summary > div:first-child { border-right: 1px solid rgba(188,151,108,.18); }
+.collection-summary > div:first-child strong { display: block; margin-top: 5px; color: #f4d8a9; font: 40px/1 Georgia, serif; }
+.summary-rank strong { display: block; margin-top: 5px; color: #f0e3cf; font: 23px/1.1 Georgia, serif; }
+.summary-rank small, .summary-progress small { display: block; margin-top: 5px; color: #a99a87; font-size: 10px; }
+.summary-progress-label { display: flex; justify-content: space-between; margin-bottom: 9px; color: #d5c4ad; font-size: 10px; }
+.summary-track { height: 5px; overflow: hidden; background: rgba(0,0,0,.48); }
+.summary-track span { display: block; height: 100%; background: linear-gradient(90deg, #8c6038, #e5bd7e); box-shadow: 0 0 12px rgba(224,177,111,.3); transition: width .35s ease; }
+.dvd-room { width: min(1120px, 100%); margin: 0 auto; }
+.room-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 14px; }
+.room-heading h2 { margin: 5px 0 0; color: #e9d8c0; font: 27px/1 Georgia, serif; }
+.room-note { color: #938371; font-size: 10px; }
+.dvd-cabinet {
+  position: relative;
+  padding: 0 22px 17px;
+  border: 1px solid #73533a;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.4), transparent 5%, transparent 95%, rgba(0,0,0,.45)),
+    linear-gradient(90deg, #211711, #493121 8%, #352319 50%, #4a3222 92%, #1d140f);
+  box-shadow: 0 24px 55px rgba(0,0,0,.48), inset 0 0 0 5px rgba(12,9,7,.38), inset 0 0 36px rgba(0,0,0,.38);
+}
+.cabinet-top, .cabinet-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #c6a77e;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .22em;
+}
+.cabinet-top { height: 34px; padding: 0 5px; border-bottom: 1px solid rgba(190,151,105,.23); }
+.cabinet-base { height: 33px; padding: 0 6px; border-top: 1px solid rgba(218,177,126,.36); color: #967653; }
+.dvd-shelf { position: relative; padding: 12px 8px 0; transition: opacity .25s ease; }
+.shelf-locked { opacity: .46; }
+.shelf-active .shelf-name h3 { color: #f2d4a6; }
+.shelf-label { display: flex; align-items: center; gap: 11px; min-height: 34px; margin-bottom: 8px; }
+.shelf-number {
+  width: 27px; height: 27px; display: grid; place-items: center;
+  border: 1px solid rgba(190,151,105,.36); color: #c7a77d; font: 12px Georgia, serif;
+}
+.shelf-name { flex: 1; min-width: 0; }
+.shelf-name h3 { margin: 0; color: #e2d1bb; font: 16px/1.1 Georgia, serif; }
+.shelf-name p { margin: 3px 0 0; color: #988674; font-size: 9px; }
+.shelf-count { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.shelf-count strong { color: #c7a16f; font-size: 8px; letter-spacing: .12em; }
+.shelf-count span { color: #988674; font-size: 9px; }
+.dvd-row {
+  display: flex;
+  align-items: end;
+  gap: clamp(3px, .55vw, 8px);
+  min-height: 90px;
+  padding: 0 8px 0;
+}
+.dvd-case {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(58px, 7vw, 82px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 6px 2px 4px;
+  border: 1px solid rgba(0,0,0,.65);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  box-shadow: 2px 0 3px rgba(0,0,0,.3), inset 1px 0 rgba(255,255,255,.08);
+}
+.case-filled {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.48), transparent 20%, rgba(255,255,255,.06) 48%, rgba(0,0,0,.3)),
+    linear-gradient(180deg, hsl(var(--case-hue), 24%, 38%), hsl(var(--case-hue), 25%, 17%));
+  border-color: rgba(207,169,119,.45);
+}
+.case-empty {
+  background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(70,56,43,.42), rgba(0,0,0,.52));
+  border: 1px dashed rgba(170,137,100,.28);
+  color: rgba(178,153,122,.4);
+}
+.case-top-mark { color: rgba(244,224,194,.78); font: 7px Georgia, serif; letter-spacing: .1em; }
+.case-spine-title { color: rgba(255,238,211,.85); font-size: clamp(5px, .65vw, 8px); font-weight: 700; letter-spacing: .13em; writing-mode: vertical-rl; }
+.case-index { color: rgba(255,228,190,.65); font: 7px Georgia, serif; }
+.dvd-case i { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(238,202,151,.55); }
+.case-empty .case-top-mark { color: rgba(177,151,122,.38); }
+.shelf-board {
+  position: relative;
+  height: 9px;
+  margin: 0 -1px;
+  background: linear-gradient(180deg, #9a704a 0%, #573a26 28%, #2a1b12 100%);
+  border: 1px solid #24170f;
+  box-shadow: 0 5px 7px rgba(0,0,0,.42), 0 1px rgba(228,187,137,.32) inset;
+}
+.shelf-board span { position: absolute; bottom: -5px; width: 7px; height: 5px; background: #21150e; }
+.shelf-board span:first-child { left: 12%; }
+.shelf-board span:last-child { right: 12%; }
+.shelf-complete .shelf-number { color: #f0d29e; border-color: #b68b58; background: rgba(177,129,70,.18); }
+.shelf-complete .shelf-count strong { color: #e4c28f; }
+.collection-footer {
+  width: min(1320px, 100%);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 19px auto 0;
+  color: #766958;
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+@media (max-width: 760px) {
+  .collection-page { padding: 18px 13px 16px; }
+  .collection-header { align-items: stretch; flex-direction: column; gap: 16px; margin-bottom: 17px; }
+  .collection-brand h1 { font-size: 34px; }
+  .collection-brand p { font-size: 11px; }
+  .collection-controls { justify-content: space-between; gap: 5px; padding: 7px; }
+  .collection-test-label { display: none; }
+  .collection-controls button { flex: 1; padding: 0 6px; font-size: 10px; }
+  .collection-summary { grid-template-columns: .65fr 1.35fr; gap: 12px; padding: 13px; margin-bottom: 22px; }
+  .collection-summary > div:first-child { grid-row: span 2; }
+  .collection-summary > div:first-child strong { font-size: 34px; }
+  .summary-rank strong { font-size: 18px; }
+  .summary-progress { grid-column: 2; }
+  .room-heading { align-items: start; gap: 10px; }
+  .room-heading h2 { font-size: 23px; }
+  .room-note { max-width: 130px; text-align: right; line-height: 1.4; }
+  .dvd-cabinet { padding: 0 9px 10px; }
+  .cabinet-top, .cabinet-base { font-size: 6px; letter-spacing: .13em; }
+  .dvd-shelf { padding: 10px 3px 0; }
+  .shelf-label { gap: 7px; margin-bottom: 5px; }
+  .shelf-number { width: 23px; height: 23px; font-size: 10px; }
+  .shelf-name h3 { font-size: 13px; }
+  .shelf-name p { font-size: 8px; }
+  .shelf-count strong { font-size: 7px; }
+  .shelf-count span { font-size: 7px; }
+  .dvd-row { gap: 3px; min-height: 65px; padding: 0 3px; }
+  .dvd-case { height: 58px; padding: 4px 1px 3px; }
+  .case-top-mark, .case-index { font-size: 6px; }
+  .case-spine-title { font-size: 5px; }
+  .collection-footer { flex-direction: column; font-size: 7px; }
+}
