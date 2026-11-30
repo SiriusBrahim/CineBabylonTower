@@ -928,7 +928,10 @@ body {
   color: #ddd;
 }
 .dvd-measurement-case span {
-  writing-mode: vertical-rl;
+  display: inline-block;
+  white-space: nowrap;
   font: 7px/1 Arial, sans-serif;
-  opacity: .75;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  opacity: .9;
 }
