@@ -29,8 +29,21 @@ function getShelfProgress(count: number, from: number, to: number) {
   return Math.max(0, Math.min(1, (count - from) / (to - from)));
 }
 
-function getFilmForCase(shelfId: number, caseIndex: number) {
-  return TEST_FILMS[(shelfId * 3 + caseIndex) % TEST_FILMS.length];
+function getShelfFilmCount(count: number, from: number, to: number) {
+  return Math.max(0, Math.min(count - from, to - from));
+}
+
+function getFilmForCase(collectionIndex: number) {
+  if (collectionIndex < TEST_FILMS.length) return TEST_FILMS[collectionIndex];
+  return {
+    title: `Koleksiyon Filmi #${collectionIndex + 1}`,
+    year: "—",
+    director: "Gerçek veri bağlantısı bekleniyor",
+    genre: "Bilgi henüz eklenmedi",
+    runtime: "—",
+    rating: "—",
+    synopsis: "Bu kutu, test modunda koleksiyondaki gerçek film adedini temsil eder. CineTrack/TMDB bağlantısı kurulduğunda bu alanlar ilgili filmin gerçek bilgileriyle doldurulacaktır.",
+  };
 }
 
 export default function PosterWall() {
@@ -91,7 +104,7 @@ export default function PosterWall() {
             const progress = getShelfProgress(watchedCount, shelf.from, shelf.to);
             const completed = watchedCount >= shelf.to;
             const unlocked = watchedCount >= shelf.from;
-            const filledCases = progress > 0 ? Math.max(1, Math.ceil(progress * 10)) : 0;
+            const shelfFilmCount = getShelfFilmCount(watchedCount, shelf.from, shelf.to);
 
             return (
               <article className={`dvd-shelf ${completed ? "shelf-complete" : ""} ${unlocked ? "shelf-unlocked" : ""} ${shelfIndex === activeShelf ? "shelf-active" : ""}`} key={shelf.id}>
@@ -100,26 +113,25 @@ export default function PosterWall() {
                   <div className="shelf-name"><h3>{shelf.title}</h3><p>{shelf.subtitle}</p></div>
                   <div className="shelf-count">
                     <strong>{completed ? "TAMAMLANDI" : `%${Math.round(progress * 100)}`}</strong>
-                    <span>{shelf.range}</span>
+                    <span>{shelfFilmCount.toLocaleString("tr-TR")} / {shelf.range}</span>
                   </div>
                 </div>
 
-                <div className="dvd-row" aria-label={`${shelf.title}: ${filledCases} / 10 kutu dolu`}>
-                  {Array.from({ length: 10 }, (_, caseIndex) => {
-                    const isFilled = caseIndex < filledCases;
-                    const film = getFilmForCase(shelf.id, caseIndex);
+                <div className="dvd-row" aria-label={`${shelf.title}: ${shelfFilmCount} film kutusu`}>
+                  {Array.from({ length: shelfFilmCount }, (_, caseIndex) => {
+                    const collectionIndex = shelf.from + caseIndex;
+                    const film = getFilmForCase(collectionIndex);
                     return (
                       <button
                         type="button"
-                        className={`dvd-case ${isFilled ? "case-filled" : "case-empty"}`}
-                        key={caseIndex}
-                        disabled={!isFilled}
-                        aria-label={isFilled ? `${film.title} film bilgilerini aç` : "Boş DVD yuvası"}
-                        onClick={() => setSelectedFilm({ film, shelfId: shelf.id, caseNumber: caseIndex + 1 })}
+                        className="dvd-case case-filled"
+                        key={collectionIndex}
+                        aria-label={`${film.title} film bilgilerini aç`}
+                        onClick={() => setSelectedFilm({ film, shelfId: shelf.id, caseNumber: collectionIndex + 1 })}
                       >
-                        <span className="case-top-mark">{isFilled ? "CB" : "—"}</span>
-                        <span className="case-spine-title">{isFilled ? film.title : ""}</span>
-                        <span className="case-index">{String(caseIndex + 1).padStart(2, "0")}</span>
+                        <span className="case-top-mark">CB</span>
+                        <span className="case-spine-title">{film.title}</span>
+                        <span className="case-index">{String(collectionIndex + 1).padStart(2, "0")}</span>
                         <i />
                       </button>
                     );
