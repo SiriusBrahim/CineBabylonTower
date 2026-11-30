@@ -67,6 +67,8 @@ function MeasurementCase({ index, title }: { index: number; title: string }) {
       // Scale typography from the actual DVD-case height, not from fixed screen pixels.
       const baseFontSize = caseElement.clientHeight * 0.051;
       if (baseFontSize <= 0) return;
+      const labelElement = caseElement.querySelector<HTMLElement>(".dvd-measurement-label");
+      if (labelElement) labelElement.style.gap = baseFontSize * 0.28 + "px";
       if (numberElement) numberElement.style.fontSize = baseFontSize + "px";
 
       const availableLength = caseElement.clientHeight - (numberElement?.offsetWidth ?? 0) - 2;
