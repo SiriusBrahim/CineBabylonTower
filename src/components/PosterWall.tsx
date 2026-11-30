@@ -1,5 +1,5 @@
 const films = [
-  "Blade Runner 2049",
+  "The Extraordinary Adventures of a Time-Traveling Astronaut Across the Seven Forgotten Galaxies",
   "Interstellar",
   "The Matrix",
   "Inception",
@@ -51,6 +51,47 @@ const films = [
   "Ready Player One"
 ];
 
+import { useLayoutEffect, useRef } from "react";
+
+function MeasurementCase({ index, title }: { index: number; title: string }) {
+  const caseRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const caseElement = caseRef.current;
+    const titleElement = titleRef.current;
+    if (!caseElement || !titleElement) return;
+
+    const fitTitle = () => {
+      titleElement.style.fontSize = "7px";
+      const numberElement = caseElement.querySelector<HTMLElement>(".dvd-measurement-number");
+      const availableLength = caseElement.clientHeight - (numberElement?.offsetWidth ?? 0) - 8;
+      const naturalLength = titleElement.scrollWidth;
+      if (naturalLength > 0 && availableLength > 0) {
+        titleElement.style.fontSize = String(Math.min(7, 7 * availableLength / naturalLength)) + "px";
+      }
+    };
+
+    fitTitle();
+    const observer = new ResizeObserver(fitTitle);
+    observer.observe(caseElement);
+    return () => observer.disconnect();
+  }, [title]);
+
+  return (
+    <div
+      ref={caseRef}
+      className="dvd-measurement-case"
+      aria-label={`DVD kutusu ${index + 1}: ${title}`}
+    >
+      <span className="dvd-measurement-label">
+        <span className="dvd-measurement-number">{String(index + 1).padStart(2, "0")} ·</span>
+        <span ref={titleRef} className="dvd-measurement-title">{title}</span>
+      </span>
+    </div>
+  );
+}
+
 export default function PosterWall() {
   return (
     <main className="dvd-measurement-page" aria-label="50 DVD kutusu ve raf ölçü alanı">
@@ -63,11 +104,7 @@ export default function PosterWall() {
           <div className="dvd-measurement-case-row" key={rowIndex}>
             {Array.from({ length: 10 }, (_, columnIndex) => {
               const index = rowIndex * 10 + columnIndex;
-              return (
-                <div className="dvd-measurement-case" key={index} aria-label={`DVD kutusu ${index + 1}: ${films[index]}`}>
-                  <span>{String(index + 1).padStart(2, "0")} · {films[index]}</span>
-                </div>
-              );
+              return <MeasurementCase key={index} index={index} title={films[index]} />;
             })}
           </div>
         ))}
