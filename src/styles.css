@@ -937,9 +937,10 @@ body {
 }
 
 
-/* Keep the test index fixed; dynamically fit only the film title to the case height. */
+/* Keep the test index fixed; wrap film titles into at most two readable lines. */
 .dvd-measurement-case .dvd-measurement-label {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
   gap: 2px;
   width: max-content;
@@ -950,18 +951,21 @@ body {
   opacity: .9;
 }
 .dvd-measurement-case .dvd-measurement-number {
-  flex: none;
-  font-size: 7px;
-}
-.dvd-measurement-case .dvd-measurement-title {
   display: inline-block;
   flex: none;
-  width: max-content;
   white-space: nowrap;
-  font-family: Arial, sans-serif;
-  line-height: 1;
+  font-size: 7px;
   transform: none;
 }
-.dvd-measurement-case .dvd-measurement-number {
+.dvd-measurement-case .dvd-measurement-title {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  line-height: 1.05;
   transform: none;
 }
