@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const films = [
   "Interstellar", "The Matrix", "Inception", "Ex Machina", "Arrival", "The Martian", "Her",
@@ -68,52 +68,17 @@ function distance(a: Point, b: Point) {
 }
 
 function MeasurementCase({ index, title, onSelect }: { index: number; title: string; onSelect: () => void }) {
-  const caseRef = useRef<HTMLButtonElement>(null);
-  const titleRef = useRef<HTMLSpanElement>(null);
-
-  useLayoutEffect(() => {
-    const caseElement = caseRef.current;
-    const titleElement = titleRef.current;
-    if (!caseElement || !titleElement) return;
-
-    const fitTitle = () => {
-      const numberElement = caseElement.querySelector<HTMLElement>(".dvd-measurement-number");
-      const baseFontSize = caseElement.clientHeight * 0.051;
-      if (baseFontSize <= 0) return;
-      const labelElement = caseElement.querySelector<HTMLElement>(".dvd-measurement-label");
-      if (labelElement) labelElement.style.gap = baseFontSize * 0.28 + "px";
-      if (numberElement) numberElement.style.fontSize = baseFontSize + "px";
-      const availableLength = caseElement.clientHeight - (numberElement?.offsetWidth ?? 0) - 2;
-      if (availableLength <= 0) return;
-      titleElement.style.width = availableLength + "px";
-      let fontSize = baseFontSize;
-      titleElement.style.fontSize = fontSize + "px";
-      while (fontSize > baseFontSize * 0.5) {
-        const lineHeight = parseFloat(getComputedStyle(titleElement).lineHeight) || fontSize * 1.05;
-        if (titleElement.scrollHeight <= lineHeight * 2 + 1) break;
-        fontSize -= Math.max(0.25, baseFontSize * 0.07);
-        titleElement.style.fontSize = fontSize + "px";
-      }
-    };
-
-    fitTitle();
-    const observer = new ResizeObserver(fitTitle);
-    observer.observe(caseElement);
-    return () => observer.disconnect();
-  }, [title]);
-
   return (
     <button
-      ref={caseRef}
       type="button"
       className="dvd-measurement-case"
       aria-label={`DVD kutusunu aç: ${title}`}
-      title={`${String(index + 1).padStart(2, "0")} · ${title}`}
+      title={`${String(index + 1).padStart(4, "0")} · ${title}`}
       onClick={event => { event.stopPropagation(); onSelect(); }}
     >
       <span className="dvd-measurement-label">
-        <span className="dvd-measurement-number">{String(index + 1).padStart(2, "0")} ·</span>
-        <span ref={titleRef} className="dvd-measurement-title">{title}</span>
+        <span className="dvd-measurement-number">{String(index + 1).padStart(4, "0")} ·</span>
+        <span className="dvd-measurement-title">{title}</span>
       </span>
     </button>
   );
