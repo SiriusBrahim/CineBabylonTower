@@ -1575,9 +1575,8 @@ body { background: #171717; }
 
 
 
-/* Revised folding geometry: deeper inward-facing wings. The 3D transform is
-   applied to each complete rack, so every DVD case and its spine follows the
-   same physical plane instead of remaining front-facing. */
+/* Three-panel folding geometry: the center rack owns both shared hinge posts.
+   Outer wings omit their inner side board, preventing doubled columns at seams. */
 .dvd-measurement-rack-group {
   perspective: 1250px;
   transform-style: preserve-3d;
@@ -1587,11 +1586,19 @@ body { background: #171717; }
   backface-visibility: hidden;
 }
 .dvd-measurement-rack-group .dvd-rack-wing-left {
+  position: relative;
+  z-index: 1;
   transform-origin: right center;
   transform: rotateY(16deg);
   box-shadow: 12px 0 22px rgba(0, 0, 0, .24);
 }
+.dvd-measurement-rack-group .dvd-rack-center {
+  position: relative;
+  z-index: 3;
+}
 .dvd-measurement-rack-group .dvd-rack-wing-right {
+  position: relative;
+  z-index: 1;
   transform-origin: left center;
   transform: rotateY(-16deg);
   box-shadow: -12px 0 22px rgba(0, 0, 0, .24);
