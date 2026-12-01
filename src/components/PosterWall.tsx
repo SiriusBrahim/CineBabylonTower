@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 
 const films = [
   "Interstellar", "The Matrix", "Inception", "Ex Machina", "Arrival", "The Martian", "Her",
@@ -84,7 +84,7 @@ function MeasurementCase({ index, title, onSelect }: { index: number; title: str
   );
 }
 
-function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect: (film: SelectedFilm) => void }) {
+const MeasurementRack = memo(function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect: (film: SelectedFilm) => void }) {
   return (
     <div className="dvd-measurement-canvas" aria-label={`DVD raf bloğu ${rackIndex + 1}, 250 kutu`}>
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
@@ -113,7 +113,7 @@ function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect:
       <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 21 }} aria-label="Alt yatay raf tahtası" />
     </div>
   );
-}
+});
 
 function FilmCaseDialog({ film, onClose }: { film: SelectedFilm; onClose: () => void }) {
   const info = filmInfo[film.title];
@@ -173,11 +173,37 @@ export default function PosterWall() {
   const [zoom, setZoom] = useState(INITIAL_ZOOM);
   const [pan, setPan] = useState<Point>({ x: 0, y: 0 });
   const [selectedFilm, setSelectedFilm] = useState<SelectedFilm | null>(null);
+  const [gestureScale, setGestureScale] = useState(1);
+  const gestureScaleRef = useRef(1);
+  const wheelZoomBase = useRef(INITIAL_ZOOM);
+  const wheelZoomFactor = useRef(1);
+  const wheelZoomTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointers = useRef<PointerPosition[]>([]);
   const dragStart = useRef<{ point: Point; pan: Point } | null>(null);
   const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
 
-  const changeZoom = (next: number) => setZoom(current => clampZoom(next || current));
+  const setLiveScale = (value: number) => {
+    gestureScaleRef.current = value;
+    setGestureScale(value);
+  };
+
+  const clearWheelZoomTimer = () => {
+    if (wheelZoomTimer.current) clearTimeout(wheelZoomTimer.current);
+    wheelZoomTimer.current = null;
+  };
+
+  const changeZoom = (next: number) => {
+    clearWheelZoomTimer();
+    wheelZoomFactor.current = 1;
+    setLiveScale(1);
+    setZoom(current => clampZoom(next || current));
+  };
+
+  const handleSelectFilm = useCallback((film: SelectedFilm) => {
+    setSelectedFilm(film);
+  }, []);
+
+  useEffect(() => () => clearWheelZoomTimer(), []);
 
   const lastPinchAt = useRef(0);
   const dragMoved = useRef(false);
@@ -193,6 +219,7 @@ export default function PosterWall() {
     if (pointers.current.length >= 2) {
       dragStart.current = null;
       pinchStart.current = { distance: distance(pointers.current[0], pointers.current[1]), zoom };
+      setLiveScale(1);
       lastPinchAt.current = Date.now();
     } else {
       dragStart.current = { point, pan };
@@ -207,7 +234,7 @@ export default function PosterWall() {
     pointers.current = nextPointers;
     if (nextPointers.length >= 2 && pinchStart.current) {
       const currentDistance = distance(nextPointers[0], nextPointers[1]);
-      if (pinchStart.current.distance > 0) setZoom(clampZoom(pinchStart.current.zoom * currentDistance / pinchStart.current.distance));
+      if (pinchStart.current.distance > 0) setLiveScale(currentDistance / pinchStart.current.distance);
       return;
     }
     if (dragStart.current) {
@@ -223,6 +250,11 @@ export default function PosterWall() {
 
   const handlePointerUp = (event: React.PointerEvent<HTMLElement>) => {
     if (dragMoved.current || pinchStart.current) suppressNextClick.current = true;
+    const activePinch = pinchStart.current;
+    if (activePinch) {
+      setZoom(clampZoom(activePinch.zoom * gestureScaleRef.current));
+      setLiveScale(1);
+    }
     pointers.current = pointers.current.filter(pointer => pointer.id !== event.pointerId);
     pinchStart.current = null;
     if (pointers.current.length === 1) {
@@ -234,6 +266,9 @@ export default function PosterWall() {
   };
 
   const resetView = () => {
+    clearWheelZoomTimer();
+    wheelZoomFactor.current = 1;
+    setLiveScale(1);
     setZoom(INITIAL_ZOOM);
     setPan({ x: 0, y: 0 });
   };
@@ -241,7 +276,7 @@ export default function PosterWall() {
   return (
     <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş on DVD raf bloğu, toplam 2500 kutu">
       <div className="dvd-measurement-controls" aria-label="Görünüm kontrolleri">
-        <span className="dvd-zoom-value">{Math.round(zoom * 100)}%</span>
+        <span className="dvd-zoom-value">{Math.round(zoom * gestureScale * 100)}%</span>
         <button type="button" aria-label="Yakınlaştır" onClick={() => changeZoom(zoom + 0.1)}>+</button>
         <button type="button" aria-label="Uzaklaştır" onClick={() => changeZoom(zoom - 0.1)}>−</button>
         <button type="button" className="dvd-zoom-reset" onClick={resetView}>Sıfırla</button>
@@ -251,7 +286,19 @@ export default function PosterWall() {
         aria-label="DVD rafı görünümü. Yakınlaştırmak için tekerlek veya iki parmak, taşımak için sürükleme kullanın."
         onWheel={event => {
           event.preventDefault();
-          changeZoom(zoom * Math.exp(-event.deltaY * 0.001));
+          if (!wheelZoomTimer.current) {
+            wheelZoomBase.current = zoom;
+            wheelZoomFactor.current = 1;
+          }
+          wheelZoomFactor.current = clampZoom(wheelZoomBase.current * wheelZoomFactor.current * Math.exp(-event.deltaY * 0.001)) / Math.max(wheelZoomBase.current, 0.001);
+          setLiveScale(wheelZoomFactor.current);
+          clearWheelZoomTimer();
+          wheelZoomTimer.current = setTimeout(() => {
+            setZoom(clampZoom(wheelZoomBase.current * wheelZoomFactor.current));
+            wheelZoomFactor.current = 1;
+            setLiveScale(1);
+            wheelZoomTimer.current = null;
+          }, 140);
         }}
         onClickCapture={event => {
           if (suppressNextClick.current || Date.now() - lastPinchAt.current < 500) {
@@ -279,9 +326,9 @@ export default function PosterWall() {
           }
         }}
       >
-        <div className="dvd-measurement-rack-group" style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px))`, zoom }}>
+        <div className="dvd-measurement-rack-group" style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px)) scale(${gestureScale})`, zoom }}>
           {Array.from({ length: 10 }, (_, rackIndex) => (
-            <MeasurementRack key={rackIndex} rackIndex={rackIndex} onSelect={setSelectedFilm} />
+            <MeasurementRack key={rackIndex} rackIndex={rackIndex} onSelect={handleSelectFilm} />
           ))}
         </div>
       </section>
