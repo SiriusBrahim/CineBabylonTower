@@ -165,7 +165,6 @@ function FilmCaseDialog({ film, onClose }: { film: SelectedFilm; onClose: () => 
     <div className="film-modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="dvd-open-dialog" role="dialog" aria-modal="true" aria-labelledby="opened-film-title">
         <button type="button" className="dialog-close" aria-label="DVD kutusunu kapat" onClick={onClose}>×</button>
-        <div className="open-case-hinge"><span /></div>
         <div className="open-case-inner">
           <div className="case-inside-left">
             <div className="movie-poster" style={{ "--poster-hue": hue } as React.CSSProperties}>
@@ -176,6 +175,7 @@ function FilmCaseDialog({ film, onClose }: { film: SelectedFilm; onClose: () => 
             </div>
             <span className="case-side-caption">ORİJİNAL FİLM POSTERİ</span>
           </div>
+          <div className="open-case-hinge" aria-hidden="true"><span /></div>
           <div className="case-inside-right">
             <span className="detail-kicker">DVD KOLEKSİYONU · KUTU {String(film.index + 1).padStart(3, "0")}</span>
             <h2 id="opened-film-title">{film.title}</h2>
