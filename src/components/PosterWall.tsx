@@ -120,18 +120,18 @@ function MeasurementCase({ index, title, onSelect }: { index: number; title: str
 }
 
 function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect: (film: SelectedFilm) => void }) {
-  const side = rackIndex < 2 ? "dvd-rack-wing-left" : rackIndex > 2 ? "dvd-rack-wing-right" : "dvd-rack-center";
+  const side = rackIndex < 4 ? "dvd-rack-wing-left" : "dvd-rack-wing-right";
   return (
-    <div className={`dvd-measurement-canvas ${side}`} aria-label={`DVD raf bloğu ${rackIndex + 1}, 80 kutu`}>
+    <div className={`dvd-measurement-canvas ${side}`} aria-label={`DVD raf bloğu ${rackIndex + 1}, 100 kutu`}>
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
       <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 1 }} aria-label="Üst yatay raf tahtası" />
-      {Array.from({ length: 8 }, (_, rowIndex) => (
+      {Array.from({ length: 10 }, (_, rowIndex) => (
         <div className="dvd-measurement-case-row" style={{ gridRow: rowIndex * 2 + 2 }} key={rowIndex}>
           {Array.from({ length: 10 }, (_, columnIndex) => {
             const localIndex = rowIndex * 10 + columnIndex;
             const title = films[localIndex % films.length];
-            const globalIndex = rackIndex * 80 + localIndex;
+            const globalIndex = rackIndex * 100 + localIndex;
             return (
               <MeasurementCase
                 key={localIndex}
@@ -143,10 +143,10 @@ function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect:
           })}
         </div>
       ))}
-      {Array.from({ length: 7 }, (_, index) => (
+      {Array.from({ length: 9 }, (_, index) => (
         <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: index * 2 + 3 }} key={index} aria-label={`DVD sıraları arasındaki yatay raf tahtası ${index + 1}`} />
       ))}
-      <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 17 }} aria-label="Alt yatay raf tahtası" />
+      <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 21 }} aria-label="Alt yatay raf tahtası" />
     </div>
   );
 }
@@ -276,7 +276,7 @@ export default function PosterWall() {
   };
 
   return (
-    <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş beş DVD raf bloğu, toplam 400 kutu">
+    <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş sekiz DVD raf bloğu, toplam 800 kutu">
       <div className="dvd-measurement-controls" aria-label="Görünüm kontrolleri">
         <span className="dvd-zoom-value">{Math.round(zoom * 100)}%</span>
         <button type="button" aria-label="Yakınlaştır" onClick={() => changeZoom(zoom + 0.1)}>+</button>
@@ -317,7 +317,7 @@ export default function PosterWall() {
         }}
       >
         <div className="dvd-measurement-rack-group" style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px)) scale(${zoom})` }}>
-          {Array.from({ length: 5 }, (_, rackIndex) => (
+          {Array.from({ length: 8 }, (_, rackIndex) => (
             <MeasurementRack key={rackIndex} rackIndex={rackIndex} onSelect={setSelectedFilm} />
           ))}
         </div>
