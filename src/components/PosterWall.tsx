@@ -120,18 +120,18 @@ function MeasurementCase({ index, title, onSelect }: { index: number; title: str
 }
 
 function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect: (film: SelectedFilm) => void }) {
-  const side = rackIndex < 3 ? "dvd-rack-wing-left" : rackIndex > 4 ? "dvd-rack-wing-right" : "dvd-rack-center";
+  const side = rackIndex < 4 ? "dvd-rack-wing-left" : rackIndex > 5 ? "dvd-rack-wing-right" : "dvd-rack-center";
   return (
-    <div className={`dvd-measurement-canvas ${side}`} aria-label={`DVD raf bloğu ${rackIndex + 1}, 100 kutu`}>
+    <div className={`dvd-measurement-canvas ${side}`} aria-label={`DVD raf bloğu ${rackIndex + 1}, 150 kutu`}>
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
       <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 1 }} aria-label="Üst yatay raf tahtası" />
       {Array.from({ length: 10 }, (_, rowIndex) => (
         <div className="dvd-measurement-case-row" style={{ gridRow: rowIndex * 2 + 2 }} key={rowIndex}>
-          {Array.from({ length: 10 }, (_, columnIndex) => {
-            const localIndex = rowIndex * 10 + columnIndex;
+          {Array.from({ length: 15 }, (_, columnIndex) => {
+            const localIndex = rowIndex * 15 + columnIndex;
             const title = films[localIndex % films.length];
-            const globalIndex = rackIndex * 100 + localIndex;
+            const globalIndex = rackIndex * 150 + localIndex;
             return (
               <MeasurementCase
                 key={localIndex}
@@ -317,7 +317,7 @@ export default function PosterWall() {
         }}
       >
         <div className="dvd-measurement-rack-group" style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px)) scale(${zoom})` }}>
-          {Array.from({ length: 8 }, (_, rackIndex) => (
+          {Array.from({ length: 10 }, (_, rackIndex) => (
             <MeasurementRack key={rackIndex} rackIndex={rackIndex} onSelect={setSelectedFilm} />
           ))}
         </div>
