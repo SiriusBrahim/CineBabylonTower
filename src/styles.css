@@ -1536,3 +1536,39 @@ body { background: #171717; }
     font-size: clamp(24px, 8vw, 48px);
   }
 }
+
+
+/* Folding display: the two outer racks angle inward from their inner hinges. */
+.dvd-measurement-rack-group {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+.dvd-measurement-rack-group .dvd-measurement-canvas {
+  position: relative;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: filter .25s ease;
+}
+.dvd-measurement-rack-group .dvd-rack-wing-left {
+  transform-origin: right center;
+  transform: rotateY(9deg);
+  box-shadow: 9px 0 18px rgba(0, 0, 0, .20);
+}
+.dvd-measurement-rack-group .dvd-rack-center {
+  z-index: 2;
+}
+.dvd-measurement-rack-group .dvd-rack-wing-right {
+  transform-origin: left center;
+  transform: rotateY(-9deg);
+  box-shadow: -9px 0 18px rgba(0, 0, 0, .20);
+}
+/* Keep touch gestures under pointer-event control so two-finger zoom remains available. */
+.dvd-measurement-viewport {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+@media (max-width: 600px) {
+  .dvd-measurement-rack-group { perspective: 1100px; }
+  .dvd-measurement-rack-group .dvd-rack-wing-left { transform: rotateY(7deg); }
+  .dvd-measurement-rack-group .dvd-rack-wing-right { transform: rotateY(-7deg); }
+}
