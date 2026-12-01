@@ -1569,3 +1569,6 @@ body { background: #171717; }
   .cbt-footer { flex-direction: column; gap: 3px; font-size: 9px; }
   .cbt-view-controls { right: 8px; bottom: 8px; }
 }
+
+/* Keep the specified 5px air gap between adjacent DVD cases. */
+.cbt-rack-row { column-gap: 5px; }
