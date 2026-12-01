@@ -162,7 +162,7 @@ function MeasurementCase({ index, title, onSelect }: { index: number; title: str
 
 function MeasurementRack({ onSelect }: { onSelect: (film: SelectedFilm) => void }) {
   return (
-    <div className="dvd-measurement-canvas" aria-label="DVD rafı, 50 kutu">>
+    <div className="dvd-measurement-canvas" aria-label="DVD rafı, 50 kutu">
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
       <div className="dvd-measurement-horizontal-shelf" aria-label="Üst yatay raf tahtası" />
@@ -316,7 +316,7 @@ export default function PosterWall() {
   };
 
   return (
-    <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş üç DVD rafı, toplam 150 kutu">
+    <main className="dvd-measurement-page" aria-label="50 DVD kutulu tek raf">
       <div className="dvd-measurement-controls" aria-label="Görünüm kontrolleri">
         <span className="dvd-zoom-value">{Math.round(zoom * 100)}%</span>
         <button type="button" aria-label="Yakınlaştır" onClick={() => changeZoom(zoom + 0.1)}>+</button>
