@@ -1603,7 +1603,7 @@ body { background: #171717; }
 }
 
 
-/* Sinefil: eight racks using the original five-rack perspective geometry. */
+/* Sinefil: eight racks, arranged as 3 left + 2 center + 3 right. */
 .dvd-measurement-rack-group {
   display: grid;
   grid-template-columns: repeat(8, 235px);
@@ -1612,7 +1612,8 @@ body { background: #171717; }
   height: 1565px;
   min-height: 1565px;
   perspective: 1450px;
-  transform-style: preserve-3d;
+  transform-style: flat;
+  will-change: auto;
 }
 .dvd-measurement-rack-group .dvd-measurement-canvas {
   display: grid;
@@ -1622,8 +1623,9 @@ body { background: #171717; }
   min-height: 1565px;
   grid-template-columns: 15px 5px 195px 5px 15px;
   grid-template-rows: repeat(10, 15px 140px) 15px;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
+  transform-style: flat;
+  backface-visibility: visible;
+  transition: none;
 }
 .dvd-measurement-rack-group .dvd-measurement-side-shelf {
   grid-row: 1 / 22;
@@ -1639,9 +1641,10 @@ body { background: #171717; }
 .dvd-measurement-rack-group .dvd-measurement-case {
   width: 15px;
   height: 140px;
+  transform: none;
+  backface-visibility: visible;
 }
-/* Three racks on each wing and two calm central racks.
-   Keep the original measured rack widths and restrained inward fold. */
+/* Left wing: three panels gradually turn toward the viewer. */
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(1) {
   transform-origin: right center;
   transform: rotateY(18deg);
@@ -1649,29 +1652,31 @@ body { background: #171717; }
 }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(2) {
   transform-origin: right center;
-  transform: rotateY(9deg);
-  box-shadow: 8px 0 18px rgba(0,0,0,.20);
+  transform: rotateY(11deg);
+  box-shadow: 9px 0 18px rgba(0,0,0,.21);
 }
-.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(3),
-.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(4) {
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(3) {
+  transform-origin: right center;
+  transform: rotateY(5deg);
+  box-shadow: 5px 0 12px rgba(0,0,0,.16);
+}
+/* Two central panels remain straight and form the visual center. */
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(4),
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(5) {
   transform: none;
   box-shadow: none;
   z-index: 2;
 }
-.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(5) {
-  transform-origin: left center;
-  transform: rotateY(-4deg);
-  box-shadow: -5px 0 12px rgba(0,0,0,.16);
-}
+/* Right wing mirrors the left wing. */
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(6) {
   transform-origin: left center;
-  transform: rotateY(-9deg);
-  box-shadow: -8px 0 18px rgba(0,0,0,.20);
+  transform: rotateY(-5deg);
+  box-shadow: -5px 0 12px rgba(0,0,0,.16);
 }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(7) {
   transform-origin: left center;
-  transform: rotateY(-14deg);
-  box-shadow: -10px 0 20px rgba(0,0,0,.22);
+  transform: rotateY(-11deg);
+  box-shadow: -9px 0 18px rgba(0,0,0,.21);
 }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(8) {
   transform-origin: left center;
@@ -1681,9 +1686,9 @@ body { background: #171717; }
 @media (max-width: 600px) {
   .dvd-measurement-rack-group { perspective: 1150px; }
   .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(1) { transform: rotateY(14deg); }
-  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(2) { transform: rotateY(7deg); }
-  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(5) { transform: rotateY(-3deg); }
-  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(6) { transform: rotateY(-7deg); }
-  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(7) { transform: rotateY(-11deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(2) { transform: rotateY(8deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(3) { transform: rotateY(3deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(6) { transform: rotateY(-3deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(7) { transform: rotateY(-8deg); }
   .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(8) { transform: rotateY(-14deg); }
 }
