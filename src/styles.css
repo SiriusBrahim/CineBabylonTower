@@ -969,3 +969,547 @@ body {
   line-height: 1.05;
   transform: none;
 }
+
+
+/* Cine Babylon single-rack interaction, selectable DVD cases and detail dialog. */
+/* Fixed physical rack dimensions with a manually controlled camera-like viewport. */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+body { background: #171717; }
+.dvd-measurement-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #171717;
+}
+.dvd-measurement-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dvd-measurement-viewport:active { cursor: grabbing; }
+.dvd-measurement-rack-group {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: 235px;
+  gap: 0;
+  width: 235px;
+  height: 790px;
+  aspect-ratio: auto;
+  min-width: 235px;
+  min-height: 790px;
+  transform-origin: center center;
+  will-change: transform;
+}
+.dvd-measurement-rack-group .dvd-measurement-canvas {
+  width: 235px;
+  height: 790px;
+  max-width: none;
+  aspect-ratio: auto;
+  min-width: 235px;
+  min-height: 790px;
+  grid-template-columns: 15px 5px 195px 5px 15px;
+  grid-template-rows: 15px 140px 15px 140px 15px 140px 15px 140px 15px 140px 15px;
+}
+.dvd-measurement-rack-group .dvd-measurement-case-row {
+  grid-template-columns: repeat(10, 15px);
+  column-gap: 5px;
+}
+.dvd-measurement-rack-group .dvd-measurement-case {
+  width: 15px;
+  height: 140px;
+}
+.dvd-measurement-controls {
+  position: absolute;
+  z-index: 10;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid rgba(196, 154, 103, .38);
+  border-radius: 4px;
+  background: rgba(18, 15, 12, .88);
+  box-shadow: 0 5px 22px rgba(0,0,0,.35);
+  backdrop-filter: blur(10px);
+}
+.dvd-measurement-controls button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(193,154,105,.42);
+  border-radius: 3px;
+  background: rgba(132,91,54,.24);
+  color: #f0dfc5;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dvd-measurement-controls button:hover {
+  border-color: #d5b17e;
+  background: rgba(171,121,73,.4);
+}
+.dvd-measurement-controls .dvd-zoom-reset {
+  width: auto;
+  padding: 0 10px;
+  font-size: 11px;
+}
+.dvd-zoom-value {
+  min-width: 42px;
+  color: #d7bd97;
+  font: 11px/1 Arial, sans-serif;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .dvd-measurement-controls {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    gap: 4px;
+    padding: 5px;
+  }
+  .dvd-measurement-controls button {
+    width: 32px;
+    height: 32px;
+  }
+  .dvd-measurement-controls .dvd-zoom-reset {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+}
+
+/* Selectable DVD spines and hinged two-page case detail view. */
+.dvd-measurement-case {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  touch-action: manipulation;
+  transition: filter .18s ease, background .18s ease;
+}
+.dvd-measurement-case:hover,
+.dvd-measurement-case:focus-visible {
+  z-index: 2;
+  outline: 1px solid #e4bd86;
+  outline-offset: 1px;
+  filter: brightness(1.65);
+}
+.dvd-measurement-case:active { filter: brightness(1.9); }
+.dvd-measurement-case .dvd-measurement-label { pointer-events: none; }
+.film-modal-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(5,4,3,.84);
+  backdrop-filter: blur(10px);
+  animation: film-backdrop-in .22s ease both;
+}
+@keyframes film-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.dvd-open-dialog {
+  position: relative;
+  width: min(920px, 96vw);
+  padding: 26px;
+  border: 1px solid rgba(205,169,122,.55);
+  background: linear-gradient(135deg, #62452e, #21170f 48%, #4b3321);
+  box-shadow: 0 30px 100px rgba(0,0,0,.72), inset 0 0 0 5px rgba(13,9,6,.42);
+  animation: dvd-case-opening .58s cubic-bezier(.18,.78,.25,1) both;
+  transform-origin: center;
+}
+@keyframes dvd-case-opening {
+  0% { opacity: 0; transform: perspective(1200px) rotateY(-18deg) rotateX(8deg) scale(.72); }
+  65% { transform: perspective(1200px) rotateY(3deg) rotateX(0) scale(1.015); }
+  100% { opacity: 1; transform: perspective(1200px) rotateY(0) rotateX(0) scale(1); }
+}
+.dialog-close {
+  position: absolute;
+  z-index: 3;
+  top: 7px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(225,194,156,.4);
+  border-radius: 50%;
+  background: rgba(10,8,6,.72);
+  color: #ead8be;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dialog-close:hover { background: rgba(174,119,67,.45); }
+.open-case-hinge {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  bottom: 22px;
+  left: 50%;
+  width: 13px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #130d08, #d0a16c 35%, #352216 70%, #0d0907);
+  box-shadow: 0 0 10px rgba(0,0,0,.7);
+}
+.open-case-hinge span {
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 4px;
+  width: 3px;
+  background: rgba(240,211,169,.45);
+}
+.open-case-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 470px;
+  border: 8px solid #1b120c;
+  background: #17110d;
+  box-shadow: inset 0 0 0 1px rgba(217,177,127,.4), 0 8px 24px rgba(0,0,0,.45);
+}
+.case-inside-left, .case-inside-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 25px;
+}
+.case-inside-left {
+  align-items: center;
+  border-right: 1px solid rgba(220,180,130,.25);
+  background: radial-gradient(ellipse at 50% 45%, rgba(171,126,79,.2), transparent 68%), linear-gradient(135deg, #493322, #241911);
+}
+.case-inside-right {
+  padding: 34px 32px 26px;
+  background: radial-gradient(ellipse at 90% 10%, rgba(165,119,72,.13), transparent 48%), linear-gradient(145deg, #2d2118, #17110d);
+}
+.movie-poster {
+  --poster-hue: 210;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  width: min(100%, 260px);
+  aspect-ratio: 2 / 3;
+  padding: 22px 18px;
+  border: 5px solid #d0b28b;
+  outline: 1px solid rgba(0,0,0,.8);
+  box-shadow: 0 15px 35px rgba(0,0,0,.58);
+  color: #f6e6cb;
+  background:
+    radial-gradient(circle at 52% 43%, hsla(var(--poster-hue), 65%, 68%, .8), transparent 5%),
+    radial-gradient(ellipse at 50% 58%, hsla(var(--poster-hue), 58%, 46%, .72), transparent 38%),
+    linear-gradient(155deg, hsl(var(--poster-hue), 34%, 23%), #10151d 58%, hsl(calc(var(--poster-hue) + 35), 42%, 26%));
+}
+.movie-poster::before, .movie-poster::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(235,202,151,.42);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+.movie-poster::before { width: 170%; height: 60%; left: -35%; top: 28%; }
+.movie-poster::after { width: 130%; height: 45%; left: -15%; top: 37%; }
+.movie-poster strong {
+  max-width: 100%;
+  color: #fff0d4;
+  font: 600 clamp(22px, 3vw, 34px)/.98 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+  text-shadow: 0 3px 10px rgba(0,0,0,.85);
+  overflow-wrap: anywhere;
+}
+.poster-overline, .poster-year { color: rgba(255,226,183,.86); font-size: 8px; font-weight: 700; letter-spacing: .2em; }
+.poster-year { align-self: flex-end; font: 18px Georgia, serif; }
+.poster-art-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 120px;
+  height: 120px;
+  top: 36%;
+  left: calc(50% - 60px);
+  border: 1px solid rgba(247,204,140,.68);
+  border-radius: 50%;
+  box-shadow: 0 0 35px rgba(224,164,92,.2), inset 0 0 28px rgba(224,164,92,.2);
+}
+.case-side-caption {
+  margin-top: 16px;
+  color: #b49772;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-align: center;
+}
+.detail-kicker { color: #b99569; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+.case-inside-right h2 {
+  margin: 13px 0 6px;
+  color: #f0dfc5;
+  font: 500 clamp(25px, 3vw, 36px)/1.03 Georgia, serif;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.detail-year { margin: 0; color: #b5a18a; font-size: 12px; }
+.detail-year span { color: #c19a69; padding: 0 5px; }
+.detail-rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 14px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(194,157,111,.22);
+  border-bottom: 1px solid rgba(194,157,111,.22);
+  color: #b8a58d;
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+.detail-rating strong { color: #edc681; font: 18px Georgia, serif; }
+.film-metadata { margin: 0; }
+.film-metadata div { display: grid; grid-template-columns: 82px 1fr; gap: 10px; padding: 6px 0; }
+.film-metadata dt { color: #a18d75; font-size: 10px; }
+.film-metadata dd { margin: 0; color: #e2d1b9; font-size: 11px; overflow-wrap: anywhere; }
+.detail-synopsis { margin-top: 13px; }
+.detail-synopsis > span { color: #b99569; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.detail-synopsis p { margin: 7px 0 0; color: #c4b5a1; font-size: 11px; line-height: 1.6; }
+.case-inside-right .case-side-caption { margin-top: auto; padding-top: 14px; text-align: left; }
+@media (max-width: 640px) {
+  .film-modal-backdrop { padding: 10px; }
+  .dvd-open-dialog { width: 100%; padding: 12px; }
+  .open-case-hinge { top: 12px; bottom: 12px; width: 8px; }
+  .open-case-inner { grid-template-columns: .82fr 1.18fr; min-height: min(560px, calc(100svh - 54px)); border-width: 5px; }
+  .case-inside-left { padding: 12px 8px; }
+  .case-inside-right { padding: 30px 13px 13px; }
+  .movie-poster { width: 100%; padding: 12px 8px; border-width: 3px; }
+  .movie-poster strong { font-size: clamp(15px, 5vw, 24px); }
+  .poster-overline { font-size: 5px; letter-spacing: .1em; }
+  .poster-year { font-size: 13px; }
+  .case-side-caption { font-size: 6px; letter-spacing: .08em; }
+  .detail-kicker { font-size: 6px; letter-spacing: .08em; }
+  .case-inside-right h2 { margin-top: 9px; font-size: clamp(18px, 5vw, 26px); }
+  .detail-year { font-size: 9px; }
+  .detail-rating { margin: 10px 0 7px; padding: 7px 0; font-size: 7px; }
+  .detail-rating strong { font-size: 15px; }
+  .film-metadata div { grid-template-columns: 54px 1fr; gap: 5px; padding: 4px 0; }
+  .film-metadata dt, .film-metadata dd { font-size: 8px; }
+  .detail-synopsis { margin-top: 7px; }
+  .detail-synopsis p { font-size: 8px; line-height: 1.4; }
+  .dialog-close { top: 3px; right: 3px; width: 27px; height: 27px; font-size: 19px; }
+}
+@media (max-height: 560px) and (min-width: 641px) {
+  .film-modal-backdrop { padding: 8px; }
+  .dvd-open-dialog { width: min(850px, 96vw); padding: 12px; }
+  .open-case-inner { min-height: calc(100svh - 60px); }
+  .movie-poster { width: auto; height: min(55svh, 360px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-modal-backdrop, .dvd-open-dialog { animation: none; }
+}
+
+
+/* Rebuilt DVD case: two independent leaves with a real, fixed center hinge. */
+.dvd-open-dialog {
+  box-sizing: border-box;
+  max-height: calc(100svh - 32px);
+  overflow: hidden;
+}
+.open-case-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100svh - 100px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.case-inside-left {
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 0;
+  box-sizing: border-box;
+}
+.open-case-hinge {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  width: 14px;
+  min-width: 14px;
+  height: 100%;
+  transform: none;
+  background: linear-gradient(90deg, #100a06 0%, #68482d 20%, #d0a16c 43%, #6b492e 63%, #130d08 100%);
+  box-shadow: inset 1px 0 2px rgba(255,225,183,.28), inset -2px 0 3px rgba(0,0,0,.75), 0 0 8px rgba(0,0,0,.55);
+}
+.open-case-hinge span {
+  top: 4%;
+  bottom: 4%;
+  left: 5px;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, rgba(240,211,169,.7) 12%, rgba(240,211,169,.25) 50%, rgba(240,211,169,.7) 88%, transparent);
+}
+.case-inside-right {
+  grid-column: 3;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.movie-poster {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.case-inside-right h2,
+.detail-kicker,
+.detail-year,
+.detail-rating,
+.film-metadata,
+.detail-synopsis {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.film-metadata div {
+  min-width: 0;
+  grid-template-columns: minmax(58px, 82px) minmax(0, 1fr);
+}
+@media (max-width: 640px) {
+  .film-modal-backdrop {
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+  .dvd-open-dialog {
+    width: 100%;
+    max-height: calc(100svh - 24px);
+    padding: 10px;
+    overflow: hidden;
+  }
+  .open-case-inner {
+    grid-template-columns: minmax(0, .82fr) 8px minmax(0, 1.18fr);
+    min-height: min(560px, calc(100svh - 70px));
+    max-height: calc(100svh - 70px);
+    border-width: 5px;
+  }
+  .open-case-hinge {
+    width: 8px;
+    min-width: 8px;
+  }
+  .open-case-hinge span { left: 2px; width: 3px; }
+  .case-inside-left {
+    padding: 12px 7px;
+  }
+  .case-inside-right {
+    padding: 30px 12px 12px;
+  }
+  .movie-poster {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 7px;
+    box-sizing: border-box;
+  }
+  .film-metadata div {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (max-height: 560px) and (min-width: 641px) {
+  .open-case-inner {
+    max-height: calc(100svh - 56px);
+  }
+  .case-inside-right {
+    padding: 22px 18px 16px;
+  }
+}
+
+
+/* Semi-transparent full-spread poster artwork beneath both DVD case panels. */
+.open-case-inner {
+  position: relative;
+  isolation: isolate;
+  background: #17110d;
+}
+.case-poster-background {
+  --poster-hue: 210;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .30;
+  background:
+    radial-gradient(circle at 50% 44%, hsla(var(--poster-hue), 72%, 72%, .9), transparent 7%),
+    radial-gradient(ellipse at 50% 58%, hsla(var(--poster-hue), 62%, 48%, .85), transparent 42%),
+    linear-gradient(145deg, hsl(var(--poster-hue), 40%, 30%), #11151c 56%, hsl(calc(var(--poster-hue) + 35), 46%, 28%));
+}
+.case-poster-background::before {
+  content: "";
+  position: absolute;
+  width: 118%;
+  height: 72%;
+  left: -9%;
+  top: 18%;
+  border: 1px solid rgba(245, 211, 164, .65);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+  box-shadow: 0 0 55px hsla(var(--poster-hue), 72%, 65%, .28), inset 0 0 45px rgba(238, 190, 126, .15);
+}
+.case-poster-background::after {
+  content: attr(data-film-title);
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 235, 207, .34);
+  font: 700 clamp(30px, 7vw, 88px)/.9 Georgia, serif;
+  letter-spacing: -.045em;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-shadow: 0 4px 22px rgba(0,0,0,.55);
+}
+.case-inside-left,
+.case-inside-right {
+  z-index: 1;
+  background: linear-gradient(145deg, rgba(48, 34, 23, .66), rgba(20, 15, 12, .70));
+}
+.open-case-hinge {
+  z-index: 2;
+}
+@media (max-width: 640px) {
+  .case-poster-background {
+    opacity: .25;
+  }
+  .case-poster-background::after {
+    font-size: clamp(24px, 8vw, 48px);
+  }
+}
+
+
