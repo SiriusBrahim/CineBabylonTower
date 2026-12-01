@@ -86,16 +86,16 @@ function MeasurementCase({ index, title, onSelect }: { index: number; title: str
 
 const MeasurementRack = memo(function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect: (film: SelectedFilm) => void }) {
   return (
-    <div className="dvd-measurement-canvas" aria-label={`DVD raf bloğu ${rackIndex + 1}, 250 kutu`}>
+    <div className="dvd-measurement-canvas" aria-label={`DVD raf bloğu ${rackIndex + 1}, 500 kutu`}>
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
       <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 1 }} aria-label="Üst yatay raf tahtası" />
-      {Array.from({ length: 10 }, (_, rowIndex) => (
+      {Array.from({ length: 20 }, (_, rowIndex) => (
         <div className="dvd-measurement-case-row" style={{ gridRow: rowIndex * 2 + 2 }} key={rowIndex}>
           {Array.from({ length: 25 }, (_, columnIndex) => {
             const localIndex = rowIndex * 25 + columnIndex;
             const title = films[localIndex % films.length];
-            const globalIndex = rackIndex * 250 + localIndex;
+            const globalIndex = rackIndex * 500 + localIndex;
             return (
               <MeasurementCase
                 key={localIndex}
@@ -107,10 +107,10 @@ const MeasurementRack = memo(function MeasurementRack({ rackIndex, onSelect }: {
           })}
         </div>
       ))}
-      {Array.from({ length: 9 }, (_, index) => (
+      {Array.from({ length: 19 }, (_, index) => (
         <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: index * 2 + 3 }} key={index} aria-label={`DVD sıraları arasındaki yatay raf tahtası ${index + 1}`} />
       ))}
-      <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 21 }} aria-label="Alt yatay raf tahtası" />
+      <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 41 }} aria-label="Alt yatay raf tahtası" />
     </div>
   );
 });
@@ -274,7 +274,7 @@ export default function PosterWall() {
   };
 
   return (
-    <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş on DVD raf bloğu, toplam 2500 kutu">
+    <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş on DVD raf bloğu, toplam 5000 kutu">
       <div className="dvd-measurement-controls" aria-label="Görünüm kontrolleri">
         <span className="dvd-zoom-value">{Math.round(zoom * gestureScale * 100)}%</span>
         <button type="button" aria-label="Yakınlaştır" onClick={() => changeZoom(zoom + 0.1)}>+</button>
