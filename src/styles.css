@@ -938,6 +938,7 @@ body {
 
 
 /* Keep the test index fixed; wrap film titles into at most two readable lines. */
+/* Fixed typography: no per-case measurement or ResizeObserver work. */
 .dvd-measurement-case .dvd-measurement-label {
   display: inline-flex;
   flex-direction: row;
@@ -945,28 +946,33 @@ body {
   gap: 2px;
   width: max-content;
   white-space: nowrap;
-  font: 7px/1 Arial, sans-serif;
+  font: 6.5px/1 Arial, sans-serif;
   transform: rotate(-90deg);
   transform-origin: center;
   opacity: .9;
+  pointer-events: none;
 }
 .dvd-measurement-case .dvd-measurement-number {
   display: inline-block;
   flex: none;
   white-space: nowrap;
-  font-size: 7px;
+  font-size: 6.5px;
   transform: none;
 }
 .dvd-measurement-case .dvd-measurement-title {
-  display: block;
+  display: -webkit-box;
   flex: none;
+  width: 116px;
+  max-height: 13.65px;
   box-sizing: border-box;
   white-space: normal;
+  overflow: hidden;
   overflow-wrap: anywhere;
   word-break: normal;
   text-align: center;
-  font-family: Arial, sans-serif;
-  line-height: 1.05;
+  font: 6px/1.05 Arial, sans-serif;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   transform: none;
 }
 
@@ -1375,7 +1381,8 @@ body { background: #171717; }
   perspective: 2200px;
   transform-style: preserve-3d;
   transform-origin: center center;
-  will-change: transform;
+  /* Do not promote the entire 3350×1565 scene to one oversized GPU layer. */
+  will-change: auto;
 }
 
 .dvd-measurement-rack-group .dvd-measurement-canvas {
@@ -1389,8 +1396,9 @@ body { background: #171717; }
   min-height: 1565px;
   grid-template-columns: 15px 5px 295px 5px 15px;
   grid-template-rows: repeat(10, 15px 140px) 15px;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
+  /* Rack geometry is planar and fixed; only each rack's outer transform is 3D. */
+  transform-style: flat;
+  backface-visibility: hidden;
   transition: none;
 }
 
@@ -1433,19 +1441,19 @@ body { background: #171717; }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(3) {
   z-index: 3;
   transform-origin: right center;
-  transform: translate3d(1.3px, 0, 29.2px) rotateY(10deg);
+  transform: translateX(1.3px) translateZ(29.2px) rotateY(10deg);
   box-shadow: 7px 0 14px rgba(0, 0, 0, .19);
 }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(2) {
   z-index: 2;
   transform-origin: right center;
-  transform: translate3d(6.4px, 0, 87.4px) rotateY(15deg);
+  transform: translateX(6.4px) translateZ(87.4px) rotateY(15deg);
   box-shadow: 10px 0 18px rgba(0, 0, 0, .22);
 }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(1) {
   z-index: 1;
   transform-origin: right center;
-  transform: translate3d(17.8px, 0, 174.1px) rotateY(20deg);
+  transform: translateX(17.8px) translateZ(174.1px) rotateY(20deg);
   box-shadow: 13px 0 22px rgba(0, 0, 0, .25);
 }
 
@@ -1459,19 +1467,19 @@ body { background: #171717; }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(8) {
   z-index: 3;
   transform-origin: left center;
-  transform: translate3d(-1.3px, 0, 29.2px) rotateY(-10deg);
+  transform: translateX(-1.3px) translateZ(29.2px) rotateY(-10deg);
   box-shadow: -7px 0 14px rgba(0, 0, 0, .19);
 }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(9) {
   z-index: 2;
   transform-origin: left center;
-  transform: translate3d(-6.4px, 0, 87.4px) rotateY(-15deg);
+  transform: translateX(-6.4px) translateZ(87.4px) rotateY(-15deg);
   box-shadow: -10px 0 18px rgba(0, 0, 0, .22);
 }
 .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(10) {
   z-index: 1;
   transform-origin: left center;
-  transform: translate3d(-17.8px, 0, 174.1px) rotateY(-20deg);
+  transform: translateX(-17.8px) translateZ(174.1px) rotateY(-20deg);
   box-shadow: -13px 0 22px rgba(0, 0, 0, .25);
 }
 
