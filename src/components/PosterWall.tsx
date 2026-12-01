@@ -326,10 +326,12 @@ export default function PosterWall() {
           }
         }}
       >
-        <div className="dvd-measurement-rack-group" style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px)) scale(${gestureScale})`, zoom }}>
-          {Array.from({ length: 10 }, (_, rackIndex) => (
-            <MeasurementRack key={rackIndex} rackIndex={rackIndex} onSelect={handleSelectFilm} />
-          ))}
+        <div className="dvd-measurement-pan-layer" style={{ transform: `translate(${pan.x}px, ${pan.y}px)` }}>
+          <div className="dvd-measurement-rack-group" style={{ transform: `translate(-50%, -50%) scale(${gestureScale})`, zoom }}>
+            {Array.from({ length: 10 }, (_, rackIndex) => (
+              <MeasurementRack key={rackIndex} rackIndex={rackIndex} onSelect={handleSelectFilm} />
+            ))}
+          </div>
         </div>
       </section>
       {selectedFilm && <FilmCaseDialog film={selectedFilm} onClose={() => setSelectedFilm(null)} />}
