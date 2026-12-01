@@ -1366,6 +1366,13 @@ body { background: #171717; }
 
 
 /* Küratör: 10 ünite × 10 raf × 25 DVD = 2500 sabit kutu */
+.dvd-measurement-pan-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 .dvd-measurement-rack-group {
   position: absolute;
   left: 50%;
