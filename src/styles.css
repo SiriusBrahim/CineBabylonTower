@@ -1572,3 +1572,32 @@ body { background: #171717; }
   .dvd-measurement-rack-group .dvd-rack-wing-left { transform: rotateY(7deg); }
   .dvd-measurement-rack-group .dvd-rack-wing-right { transform: rotateY(-7deg); }
 }
+
+
+
+/* Revised folding geometry: deeper inward-facing wings. The 3D transform is
+   applied to each complete rack, so every DVD case and its spine follows the
+   same physical plane instead of remaining front-facing. */
+.dvd-measurement-rack-group {
+  perspective: 1250px;
+  transform-style: preserve-3d;
+}
+.dvd-measurement-rack-group .dvd-measurement-canvas {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.dvd-measurement-rack-group .dvd-rack-wing-left {
+  transform-origin: right center;
+  transform: rotateY(16deg);
+  box-shadow: 12px 0 22px rgba(0, 0, 0, .24);
+}
+.dvd-measurement-rack-group .dvd-rack-wing-right {
+  transform-origin: left center;
+  transform: rotateY(-16deg);
+  box-shadow: -12px 0 22px rgba(0, 0, 0, .24);
+}
+@media (max-width: 600px) {
+  .dvd-measurement-rack-group { perspective: 1050px; }
+  .dvd-measurement-rack-group .dvd-rack-wing-left { transform: rotateY(13deg); }
+  .dvd-measurement-rack-group .dvd-rack-wing-right { transform: rotateY(-13deg); }
+}
