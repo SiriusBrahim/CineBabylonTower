@@ -120,9 +120,8 @@ function MeasurementCase({ index, title, onSelect }: { index: number; title: str
 }
 
 function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect: (film: SelectedFilm) => void }) {
-  const side = rackIndex < 4 ? "dvd-rack-wing-left" : rackIndex > 5 ? "dvd-rack-wing-right" : "dvd-rack-center";
   return (
-    <div className={`dvd-measurement-canvas ${side}`} aria-label={`DVD raf bloğu ${rackIndex + 1}, 150 kutu`}>
+    <div className="dvd-measurement-canvas" aria-label={`DVD raf bloğu ${rackIndex + 1}, 150 kutu`}>
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
       <div className="dvd-measurement-horizontal-shelf" style={{ gridRow: 1 }} aria-label="Üst yatay raf tahtası" />
@@ -150,6 +149,7 @@ function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect:
     </div>
   );
 }
+
 function FilmCaseDialog({ film, onClose }: { film: SelectedFilm; onClose: () => void }) {
   const info = filmInfo[film.title];
   const hue = (film.index * 47 + 205) % 360;
@@ -230,8 +230,6 @@ export default function PosterWall() {
       pinchStart.current = { distance: distance(pointers.current[0], pointers.current[1]), zoom };
       lastPinchAt.current = Date.now();
     } else {
-      // Allow one-finger panning even when the gesture starts on a DVD spine.
-      // A click without meaningful movement still opens the selected case.
       dragStart.current = { point, pan };
     }
   };
