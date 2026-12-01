@@ -121,7 +121,7 @@ function MeasurementCase({ index, title, onSelect }: { index: number; title: str
 
 function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect: (film: SelectedFilm) => void }) {
   return (
-    <div className="dvd-measurement-canvas" aria-label={`DVD rafı ${rackIndex + 1}, 50 kutu`}>
+    <div className={`dvd-measurement-canvas ${rackIndex === 0 ? "dvd-rack-wing-left" : rackIndex === 2 ? "dvd-rack-wing-right" : "dvd-rack-center"}`} aria-label={`DVD rafı ${rackIndex + 1}, 50 kutu`}>
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
       <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
       <div className="dvd-measurement-horizontal-shelf" aria-label="Üst yatay raf tahtası" />
@@ -283,8 +283,17 @@ export default function PosterWall() {
         onPointerCancel={handlePointerUp}
         onLostPointerCapture={event => {
           pointers.current = pointers.current.filter(pointer => pointer.id !== event.pointerId);
-          dragStart.current = null;
-          pinchStart.current = null;
+          if (pointers.current.length >= 2) {
+            pinchStart.current = { distance: distance(pointers.current[0], pointers.current[1]), zoom };
+            dragStart.current = null;
+          } else if (pointers.current.length === 1) {
+            const remaining = pointers.current[0];
+            pinchStart.current = null;
+            dragStart.current = { point: { x: remaining.x, y: remaining.y }, pan };
+          } else {
+            dragStart.current = null;
+            pinchStart.current = null;
+          }
         }}
       >
         <div className="dvd-measurement-rack-group" style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px)) scale(${zoom})` }}>
