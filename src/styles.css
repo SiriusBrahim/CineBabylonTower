@@ -1365,7 +1365,7 @@ body { background: #171717; }
 }
 
 
-/* Küratör: 10 ünite × 10 raf × 25 DVD = 2500 sabit kutu */
+/* Üstat: 10 ünite × 20 raf × 25 DVD = 5000 sabit kutu */
 .dvd-measurement-pan-layer {
   position: absolute;
   inset: 0;
@@ -1382,13 +1382,13 @@ body { background: #171717; }
   gap: 0;
   width: 5350px;
   min-width: 5350px;
-  height: 1565px;
-  min-height: 1565px;
+  height: 3115px;
+  min-height: 3115px;
   aspect-ratio: auto;
   perspective: 2200px;
   transform-style: preserve-3d;
   transform-origin: center center;
-  /* Do not promote the entire 5350×1565 scene to one oversized GPU layer. */
+  /* Do not promote the entire 5350×3115 scene to one oversized GPU layer. */
   will-change: auto;
 }
 
@@ -1402,7 +1402,7 @@ body { background: #171717; }
   min-width: 535px;
   min-height: 1565px;
   grid-template-columns: 15px 5px 495px 5px 15px;
-  grid-template-rows: repeat(10, 15px 140px) 15px;
+  grid-template-rows: repeat(20, 15px 140px) 15px;
   /* Rack geometry is planar and fixed; only each rack's outer transform is 3D. */
   transform-style: flat;
   backface-visibility: hidden;
@@ -1410,7 +1410,7 @@ body { background: #171717; }
 }
 
 .dvd-measurement-rack-group .dvd-measurement-side-shelf {
-  grid-row: 1 / 22;
+  grid-row: 1 / 42;
 }
 
 .dvd-measurement-rack-group .dvd-measurement-horizontal-shelf {
