@@ -276,7 +276,7 @@ export default function PosterWall() {
   };
 
   return (
-    <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş sekiz DVD raf bloğu, toplam 800 kutu">
+    <main className="dvd-measurement-page" aria-label="Yan yana dizilmiş on DVD raf bloğu, toplam 1500 kutu">
       <div className="dvd-measurement-controls" aria-label="Görünüm kontrolleri">
         <span className="dvd-zoom-value">{Math.round(zoom * 100)}%</span>
         <button type="button" aria-label="Yakınlaştır" onClick={() => changeZoom(zoom + 0.1)}>+</button>
