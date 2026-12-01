@@ -214,19 +214,24 @@ export default function PosterWall() {
   const changeZoom = (next: number) => setZoom(current => clampZoom(next || current));
 
   const lastPinchAt = useRef(0);
+  const dragMoved = useRef(false);
+  const suppressNextClick = useRef(false);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
     const point = { x: event.clientX, y: event.clientY };
-    const isOnButton = Boolean((event.target as HTMLElement).closest("button"));
     pointers.current = [...pointers.current.filter(pointer => pointer.id !== event.pointerId), { ...point, id: event.pointerId }];
+    if (pointers.current.length === 1) {
+      dragMoved.current = false;
+      suppressNextClick.current = false;
+    }
     if (pointers.current.length >= 2) {
       dragStart.current = null;
       pinchStart.current = { distance: distance(pointers.current[0], pointers.current[1]), zoom };
       lastPinchAt.current = Date.now();
-    } else if (!isOnButton) {
-      dragStart.current = { point, pan };
     } else {
-      dragStart.current = null;
+      // Allow one-finger panning even when the gesture starts on a DVD spine.
+      // A click without meaningful movement still opens the selected case.
+      dragStart.current = { point, pan };
     }
   };
 
@@ -242,6 +247,9 @@ export default function PosterWall() {
       return;
     }
     if (dragStart.current) {
+      if (Math.hypot(event.clientX - dragStart.current.point.x, event.clientY - dragStart.current.point.y) > 6) {
+        dragMoved.current = true;
+      }
       setPan({
         x: dragStart.current.pan.x + event.clientX - dragStart.current.point.x,
         y: dragStart.current.pan.y + event.clientY - dragStart.current.point.y
@@ -250,6 +258,7 @@ export default function PosterWall() {
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLElement>) => {
+    if (dragMoved.current || pinchStart.current) suppressNextClick.current = true;
     pointers.current = pointers.current.filter(pointer => pointer.id !== event.pointerId);
     pinchStart.current = null;
     if (pointers.current.length === 1) {
@@ -281,9 +290,10 @@ export default function PosterWall() {
           changeZoom(zoom * Math.exp(-event.deltaY * 0.001));
         }}
         onClickCapture={event => {
-          if (Date.now() - lastPinchAt.current < 500) {
+          if (suppressNextClick.current || Date.now() - lastPinchAt.current < 500) {
             event.preventDefault();
             event.stopPropagation();
+            suppressNextClick.current = false;
           }
         }}
         onPointerDown={handlePointerDown}
