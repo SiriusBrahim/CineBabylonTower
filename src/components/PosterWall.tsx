@@ -56,7 +56,7 @@ export default function PosterWall() {
   const suppressClick = useRef(false);
 
   const tier = resolveTierByCount(watchedCount);
-  const activeRack = useCallback((film: OpenFilm) => setSelectedFilm(film), []);
+  const handleSelectFilm = useCallback((title: string, index: number) => setSelectedFilm({ title, index }), []);
   const setLiveScale = (value: number) => { gestureScaleRef.current = value; setGestureScale(value); };
   const clearWheelTimer = () => { if (wheelTimer.current) clearTimeout(wheelTimer.current); wheelTimer.current = null; };
 
@@ -176,7 +176,7 @@ export default function PosterWall() {
         <div className="cbt-pan-layer" style={{ transform: `translate(${pan.x}px, ${pan.y}px)` }}>
           <div className="cbt-zoom-layer" style={{ transform: `translate(-50%, -50%) scale(${gestureScale})`, zoom }}>
             <Suspense fallback={<div className="cbt-loading">Raf tasarımı yükleniyor…</div>}>
-              <ActiveRack watchedCount={watchedCount} onSelect={(title, index) => activeRack({ title, index })} />
+              <ActiveRack watchedCount={watchedCount} onSelect={handleSelectFilm} />
             </Suspense>
           </div>
         </div>
