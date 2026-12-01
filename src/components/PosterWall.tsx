@@ -122,8 +122,12 @@ function MeasurementCase({ index, title, onSelect }: { index: number; title: str
 function MeasurementRack({ rackIndex, onSelect }: { rackIndex: number; onSelect: (film: SelectedFilm) => void }) {
   return (
     <div className={`dvd-measurement-canvas ${rackIndex === 0 ? "dvd-rack-wing-left" : rackIndex === 2 ? "dvd-rack-wing-right" : "dvd-rack-center"}`} aria-label={`DVD rafı ${rackIndex + 1}, 50 kutu`}>
-      <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
-      <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
+      {rackIndex !== 0 && (
+        <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-left" aria-label="Sol dikey raf tahtası" />
+      )}
+      {rackIndex !== 2 && (
+        <div className="dvd-measurement-side-shelf dvd-measurement-side-shelf-right" aria-label="Sağ dikey raf tahtası" />
+      )}
       <div className="dvd-measurement-horizontal-shelf" aria-label="Üst yatay raf tahtası" />
       {Array.from({ length: 5 }, (_, rowIndex) => (
         <div className="dvd-measurement-case-row" key={rowIndex}>
