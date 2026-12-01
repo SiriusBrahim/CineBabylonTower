@@ -1692,3 +1692,94 @@ body { background: #171717; }
   .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(7) { transform: rotateY(-8deg); }
   .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(8) { transform: rotateY(-14deg); }
 }
+
+
+/* Sinema Gurmesi: 10 units × 10 tiers × 15 DVDs = 1,500 slots. */
+.dvd-measurement-rack-group {
+  display: grid;
+  grid-template-columns: repeat(10, 335px);
+  width: 3350px;
+  min-width: 3350px;
+  height: 1565px;
+  min-height: 1565px;
+  perspective: 1650px;
+  transform-style: flat;
+  will-change: auto;
+}
+.dvd-measurement-rack-group .dvd-measurement-canvas {
+  display: grid;
+  width: 335px;
+  height: 1565px;
+  min-width: 335px;
+  min-height: 1565px;
+  grid-template-columns: 15px 5px 295px 5px 15px;
+  grid-template-rows: repeat(10, 15px 140px) 15px;
+  transform-style: flat;
+  backface-visibility: visible;
+  transition: none;
+}
+.dvd-measurement-rack-group .dvd-measurement-side-shelf {
+  grid-row: 1 / 22;
+}
+.dvd-measurement-rack-group .dvd-measurement-horizontal-shelf {
+  grid-column: 1 / 6;
+}
+.dvd-measurement-rack-group .dvd-measurement-case-row {
+  grid-column: 3;
+  grid-template-columns: repeat(15, 15px);
+  column-gap: 5px;
+}
+.dvd-measurement-rack-group .dvd-measurement-case {
+  width: 15px;
+  height: 140px;
+  transform: none;
+  backface-visibility: visible;
+}
+/* Four left units, two straight center units, four mirrored right units. */
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(1) {
+  transform-origin: right center; transform: rotateY(22deg);
+  box-shadow: 14px 0 24px rgba(0,0,0,.25);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(2) {
+  transform-origin: right center; transform: rotateY(16deg);
+  box-shadow: 11px 0 20px rgba(0,0,0,.22);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(3) {
+  transform-origin: right center; transform: rotateY(10deg);
+  box-shadow: 8px 0 15px rgba(0,0,0,.19);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(4) {
+  transform-origin: right center; transform: rotateY(4deg);
+  box-shadow: 4px 0 10px rgba(0,0,0,.14);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(5),
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(6) {
+  transform: none; box-shadow: none; z-index: 2;
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(7) {
+  transform-origin: left center; transform: rotateY(-4deg);
+  box-shadow: -4px 0 10px rgba(0,0,0,.14);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(8) {
+  transform-origin: left center; transform: rotateY(-10deg);
+  box-shadow: -8px 0 15px rgba(0,0,0,.19);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(9) {
+  transform-origin: left center; transform: rotateY(-16deg);
+  box-shadow: -11px 0 20px rgba(0,0,0,.22);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(10) {
+  transform-origin: left center; transform: rotateY(-22deg);
+  box-shadow: -14px 0 24px rgba(0,0,0,.25);
+}
+@media (max-width: 600px) {
+  .dvd-measurement-rack-group { perspective: 1300px; }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(1) { transform: rotateY(17deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(2) { transform: rotateY(12deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(3) { transform: rotateY(7deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(4) { transform: rotateY(3deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(7) { transform: rotateY(-3deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(8) { transform: rotateY(-7deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(9) { transform: rotateY(-12deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(10) { transform: rotateY(-17deg); }
+}
