@@ -213,16 +213,20 @@ export default function PosterWall() {
 
   const changeZoom = (next: number) => setZoom(current => clampZoom(next || current));
 
+  const lastPinchAt = useRef(0);
+
   const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
-    if ((event.target as HTMLElement).closest("button")) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
     const point = { x: event.clientX, y: event.clientY };
+    const isOnButton = Boolean((event.target as HTMLElement).closest("button"));
     pointers.current = [...pointers.current.filter(pointer => pointer.id !== event.pointerId), { ...point, id: event.pointerId }];
-    if (pointers.current.length === 2) {
+    if (pointers.current.length >= 2) {
       dragStart.current = null;
       pinchStart.current = { distance: distance(pointers.current[0], pointers.current[1]), zoom };
-    } else {
+      lastPinchAt.current = Date.now();
+    } else if (!isOnButton) {
       dragStart.current = { point, pan };
+    } else {
+      dragStart.current = null;
     }
   };
 
@@ -254,7 +258,6 @@ export default function PosterWall() {
     } else {
       dragStart.current = null;
     }
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   };
 
   const resetView = () => {
@@ -276,6 +279,12 @@ export default function PosterWall() {
         onWheel={event => {
           event.preventDefault();
           changeZoom(zoom * Math.exp(-event.deltaY * 0.001));
+        }}
+        onClickCapture={event => {
+          if (Date.now() - lastPinchAt.current < 500) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
