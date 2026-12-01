@@ -279,7 +279,7 @@ export default function PosterWall() {
           }
         }}
       >
-        <div className="dvd-measurement-rack-group" style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px)) scale(${zoom})` }}>
+        <div className="dvd-measurement-rack-group" style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px))`, zoom }}>
           {Array.from({ length: 10 }, (_, rackIndex) => (
             <MeasurementRack key={rackIndex} rackIndex={rackIndex} onSelect={setSelectedFilm} />
           ))}
