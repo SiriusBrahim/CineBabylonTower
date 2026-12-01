@@ -166,7 +166,7 @@ function FilmCaseDialog({ film, onClose }: { film: SelectedFilm; onClose: () => 
       <section className="dvd-open-dialog" role="dialog" aria-modal="true" aria-labelledby="opened-film-title">
         <button type="button" className="dialog-close" aria-label="DVD kutusunu kapat" onClick={onClose}>×</button>
         <div className="open-case-inner">
-          <div className="case-poster-background" style={{ "--poster-hue": hue } as React.CSSProperties} aria-hidden="true" />
+          <div className="case-poster-background" data-film-title={film.title} style={{ "--poster-hue": hue } as React.CSSProperties} aria-hidden="true" />
           <div className="case-inside-left">
             <div className="movie-poster" style={{ "--poster-hue": hue } as React.CSSProperties}>
               <span className="poster-overline">CINE BABYLON COLLECTION</span>
