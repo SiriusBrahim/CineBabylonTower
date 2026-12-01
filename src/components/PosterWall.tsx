@@ -51,7 +51,7 @@ const filmInfo: Record<string, FilmInfo> = {
   "Eternal Sunshine": { year: 2004, genre: "Bilim Kurgu · Romantik · Dram", runtime: "108 dk", director: "Michel Gondry", synopsis: "Acı veren anılarını sildiren iki eski sevgilinin hikâyesi, hafıza ve aşkın birbirinden ne kadar ayrılabileceğini sorgular." }
 };
 
-const MIN_ZOOM = 0.25;
+const MIN_ZOOM = 0;
 const MAX_ZOOM = 2.5;
 const INITIAL_ZOOM = 0.55;
 
