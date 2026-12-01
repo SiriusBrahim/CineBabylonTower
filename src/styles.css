@@ -1472,3 +1472,67 @@ body { background: #171717; }
     padding: 22px 18px 16px;
   }
 }
+
+
+/* Semi-transparent full-spread poster artwork beneath both DVD case panels. */
+.open-case-inner {
+  position: relative;
+  isolation: isolate;
+  background: #17110d;
+}
+.case-poster-background {
+  --poster-hue: 210;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .30;
+  background:
+    radial-gradient(circle at 50% 44%, hsla(var(--poster-hue), 72%, 72%, .9), transparent 7%),
+    radial-gradient(ellipse at 50% 58%, hsla(var(--poster-hue), 62%, 48%, .85), transparent 42%),
+    linear-gradient(145deg, hsl(var(--poster-hue), 40%, 30%), #11151c 56%, hsl(calc(var(--poster-hue) + 35), 46%, 28%));
+}
+.case-poster-background::before {
+  content: "";
+  position: absolute;
+  width: 118%;
+  height: 72%;
+  left: -9%;
+  top: 18%;
+  border: 1px solid rgba(245, 211, 164, .65);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+  box-shadow: 0 0 55px hsla(var(--poster-hue), 72%, 65%, .28), inset 0 0 45px rgba(238, 190, 126, .15);
+}
+.case-poster-background::after {
+  content: attr(data-film-title);
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 235, 207, .34);
+  font: 700 clamp(30px, 7vw, 88px)/.9 Georgia, serif;
+  letter-spacing: -.045em;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-shadow: 0 4px 22px rgba(0,0,0,.55);
+}
+.case-inside-left,
+.case-inside-right {
+  z-index: 1;
+  background: linear-gradient(145deg, rgba(48, 34, 23, .66), rgba(20, 15, 12, .70));
+}
+.open-case-hinge {
+  z-index: 2;
+}
+@media (max-width: 640px) {
+  .case-poster-background {
+    opacity: .25;
+  }
+  .case-poster-background::after {
+    font-size: clamp(24px, 8vw, 48px);
+  }
+}
