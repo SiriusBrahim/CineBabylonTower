@@ -1601,3 +1601,73 @@ body { background: #171717; }
   .dvd-measurement-rack-group .dvd-rack-wing-left { transform: rotateY(13deg); }
   .dvd-measurement-rack-group .dvd-rack-wing-right { transform: rotateY(-13deg); }
 }
+
+
+/* Arşivci / Koleksiyoner: five perspective rack blocks, 8 tiers x 10 cases. */
+.dvd-measurement-rack-group {
+  display: grid;
+  grid-template-columns: repeat(5, 235px);
+  width: 1175px;
+  min-width: 1175px;
+  height: 1255px;
+  min-height: 1255px;
+  perspective: 1450px;
+  transform-style: preserve-3d;
+}
+.dvd-measurement-rack-group .dvd-measurement-canvas {
+  display: grid;
+  width: 235px;
+  height: 1255px;
+  min-width: 235px;
+  min-height: 1255px;
+  grid-template-columns: 15px 5px 195px 5px 15px;
+  grid-template-rows: repeat(8, 15px 140px) 15px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.dvd-measurement-rack-group .dvd-measurement-side-shelf {
+  grid-row: 1 / 18;
+}
+.dvd-measurement-rack-group .dvd-measurement-horizontal-shelf {
+  grid-column: 1 / 6;
+}
+.dvd-measurement-rack-group .dvd-measurement-case-row {
+  grid-column: 3;
+  grid-template-columns: repeat(10, 15px);
+  column-gap: 5px;
+}
+.dvd-measurement-rack-group .dvd-measurement-case {
+  width: 15px;
+  height: 140px;
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(1) {
+  transform-origin: right center;
+  transform: rotateY(18deg);
+  box-shadow: 12px 0 22px rgba(0,0,0,.24);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(2) {
+  transform-origin: right center;
+  transform: rotateY(9deg);
+  box-shadow: 8px 0 18px rgba(0,0,0,.2);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(3) {
+  transform: none;
+  box-shadow: none;
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(4) {
+  transform-origin: left center;
+  transform: rotateY(-9deg);
+  box-shadow: -8px 0 18px rgba(0,0,0,.2);
+}
+.dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(5) {
+  transform-origin: left center;
+  transform: rotateY(-18deg);
+  box-shadow: -12px 0 22px rgba(0,0,0,.24);
+}
+@media (max-width: 600px) {
+  .dvd-measurement-rack-group { perspective: 1150px; }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(1) { transform: rotateY(14deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(2) { transform: rotateY(7deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(4) { transform: rotateY(-7deg); }
+  .dvd-measurement-rack-group > .dvd-measurement-canvas:nth-child(5) { transform: rotateY(-14deg); }
+}
