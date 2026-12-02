@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { resolveTierByCount, SHELF_TIERS } from "./shelves/shelfTiers";
+import { resolveTierByCount } from "./shelves/shelfTiers";
 import type { TierId } from "./shelves/shelfTiers";
 
 const RackSeyirci = lazy(() => import("./shelves/RackSeyirci"));

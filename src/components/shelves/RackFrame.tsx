@@ -78,14 +78,6 @@ export default memo(function RackFrame({ config, watchedCount, onSelect }: Props
 
   return (
     <div className="cbt-rack-scene" style={{ width: totalWidth, height: totalHeight, minWidth: totalWidth, minHeight: totalHeight }}>
-      <div className="cbt-rack-sign" role="img" aria-label={config.title}>
-        <span className="cbt-rack-sign-mark" aria-hidden="true">✦</span>
-        <span className="cbt-rack-sign-copy">
-          <strong>{config.title.split(" / ")[0]}</strong>
-          <small>{config.title.includes(" / ") ? config.title.split(" / ")[1] : "CINE BABYLON · KOLEKSİYON RAFI"}</small>
-        </span>
-        <span className="cbt-rack-sign-mark" aria-hidden="true">✦</span>
-      </div>
       {racks.map(index => (
         <RackUnit key={index} unitIndex={index} config={config} watchedCount={watchedCount} onSelect={onSelect} />
       ))}

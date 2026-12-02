@@ -1563,11 +1563,13 @@ body { background: #171717; }
 }
 
 
+/* Each tier owns a fixed, physical-style nameplate in its own rack component. */
+.cbt-rack-mount { position: relative; width: max-content; margin: 58px auto 0; }
 /* Engraved office-style nameplate mounted above the active rack. */
 .cbt-rack-sign {
   position: absolute;
   z-index: 2000;
-  top: -58px;
+  top: -52px;
   left: 50%;
   display: flex;
   align-items: center;
@@ -1618,3 +1620,12 @@ body { background: #171717; }
 
 /* Keep the specified 5px air gap between adjacent DVD cases. */
 .cbt-rack-row { column-gap: 5px; }
+
+/* Individual material accents for the seven fixed tier plaques. */
+.tier-sign-seyirci .cbt-rack-sign { border-color: #a98a62; }
+.tier-sign-tutkun .cbt-rack-sign { border-color: #bd955d; }
+.tier-sign-arsivci .cbt-rack-sign { border-color: #a78356; }
+.tier-sign-sinefil .cbt-rack-sign { border-color: #c0a06e; }
+.tier-sign-gurme .cbt-rack-sign { border-color: #c9a66f; }
+.tier-sign-kurator .cbt-rack-sign { border-color: #b99b70; }
+.tier-sign-ustat .cbt-rack-sign { border-color: #d0b27c; box-shadow: 0 4px 0 #17100b, 0 8px 18px rgba(0,0,0,.55), inset 0 0 0 2px rgba(12,9,6,.5), inset 0 1px 0 rgba(255,225,174,.3); }
