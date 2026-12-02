@@ -1517,13 +1517,6 @@ body { background: #171717; }
 .cbt-demo-panel button:hover, .cbt-view-controls button:hover { border-color: #d8b780; background: rgba(158,113,67,.35); }
 .cbt-demo-panel button:disabled { opacity: .35; cursor: not-allowed; }
 .cbt-demo-panel .cbt-reset-demo { min-width: 64px; color: #d6b88e; }
-.cbt-tier-progress { position: relative; z-index: 11; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 25px); min-height: 36px; padding: 3px 12px; overflow-x: auto; background: rgba(18,16,13,.82); border-bottom: 1px solid rgba(193,157,112,.14); }
-.cbt-tier-progress span { display: inline-flex; flex: none; align-items: center; gap: 6px; color: #71695e; font-size: 9px; white-space: nowrap; }
-.cbt-tier-progress i { width: 6px; height: 6px; border: 1px solid #65533e; border-radius: 50%; background: transparent; }
-.cbt-tier-progress .is-active { color: #efd4a7; }
-.cbt-tier-progress .is-active i { border-color: #e2bc7c; background: #e2bc7c; box-shadow: 0 0 9px rgba(226,188,124,.5); }
-.cbt-tier-progress .is-passed { color: #b09a7c; }
-.cbt-tier-progress .is-passed i { border-color: #94754d; background: #94754d; }
 .cbt-viewport { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .cbt-viewport:active { cursor: grabbing; }
 .cbt-pan-layer { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
@@ -1565,10 +1558,63 @@ body { background: #171717; }
   .cbt-header { align-items: flex-start; flex-direction: column; gap: 10px; padding: 10px 12px; }
   .cbt-demo-panel { justify-content: flex-start; }
   .cbt-demo-panel > span { width: 100%; }
-  .cbt-tier-progress { justify-content: flex-start; }
   .cbt-footer { flex-direction: column; gap: 3px; font-size: 9px; }
   .cbt-view-controls { right: 8px; bottom: 8px; }
 }
+
+
+/* Engraved office-style nameplate mounted above the active rack. */
+.cbt-rack-sign {
+  position: absolute;
+  z-index: 2000;
+  top: -58px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 36px));
+  min-height: 43px;
+  padding: 6px 22px;
+  transform: translateX(-50%);
+  border: 1px solid #b18b5d;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(255,239,205,.12), transparent 42%),
+    linear-gradient(105deg, #241a12, #59402a 18%, #392719 50%, #60452c 82%, #21170f);
+  box-shadow: 0 4px 0 #17100b, 0 7px 15px rgba(0,0,0,.48), inset 0 0 0 2px rgba(12,9,6,.5), inset 0 1px 0 rgba(255,225,174,.24);
+  color: #f1d8ae;
+  text-align: center;
+  pointer-events: none;
+}
+.cbt-rack-sign::before, .cbt-rack-sign::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translateY(-50%);
+  border: 1px solid #d6b47d;
+  border-radius: 50%;
+  background: #2a1c11;
+  box-shadow: 0 0 3px rgba(0,0,0,.8);
+}
+.cbt-rack-sign::before { left: 7px; }
+.cbt-rack-sign::after { right: 7px; }
+.cbt-rack-sign-mark { color: #d5b47e; font: 13px Georgia,serif; text-shadow: 0 1px 3px #100b06; }
+.cbt-rack-sign-copy { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.cbt-rack-sign-copy strong {
+  overflow: hidden;
+  max-width: 100%;
+  color: #f3dfbd;
+  font: 600 15px/1.05 Georgia,serif;
+  letter-spacing: .055em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #090604, 0 0 8px rgba(226,184,120,.2);
+}
+.cbt-rack-sign-copy small { color: #c3a77f; font: 600 7px/1.1 Inter,Arial,sans-serif; letter-spacing: .18em; white-space: nowrap; }
 
 /* Keep the specified 5px air gap between adjacent DVD cases. */
 .cbt-rack-row { column-gap: 5px; }

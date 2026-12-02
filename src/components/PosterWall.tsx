@@ -201,8 +201,8 @@ export default function PosterWall() {
     <main className={`cbt-page tier-theme-${tier.id}`}>
       <header className="cbt-header">
         <div className="cbt-brand">
-          <span className="cbt-eyebrow">CINE BABYLON TOWER · RAF SİSTEMİ</span>
-          <h1>{tier.title}</h1>
+          <span className="cbt-eyebrow">KİŞİSEL FİLM ARŞİVİ · RAF SİSTEMİ</span>
+          <h1>Cine Babylon Tower</h1>
           <p>{watchedCount.toLocaleString("tr-TR")} / {tier.capacity.toLocaleString("tr-TR")} yuva · {tier.layout.units} ünite × {tier.layout.tiers} kat × {tier.layout.dvdsPerRow} DVD</p>
         </div>
         <div className="cbt-demo-panel" aria-label="Deneme içeriği kontrolleri">
@@ -214,13 +214,6 @@ export default function PosterWall() {
         </div>
       </header>
 
-      <div className="cbt-tier-progress" aria-label="Raf seviyesi">
-        {SHELF_TIERS.map(item => (
-          <span key={item.id} className={item.id === tier.id ? "is-active" : item.minFilms < watchedCount ? "is-passed" : ""}>
-            <i />{item.title.split(" / ")[0]}
-          </span>
-        ))}
-      </div>
 
       <div className="cbt-view-controls" aria-label="Görünüm kontrolleri">
         <span>{Math.round(zoom * gestureScale * 100)}%</span>
